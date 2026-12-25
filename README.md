@@ -1,40 +1,43 @@
 # LLMs should not judge
 
-Should AI replace judges? This repository has an article that says no, for general-purpose chat models such as ChatGPT, Gemini, Grok and Claude, together with the experiments behind it. It has the data, the code, the analysis plan and a list of every source with the passage I relied on.
+This is the repository of an article that argues against letting general-purpose AI chat models such as ChatGPT, Gemini, Grok and Claude decide legal cases. It also has the experiments I ran for the article, with the data, the code and the analysis plan, and a list of every source with the passage I relied on.
 
 **Read it:** [web page](https://canarslan.me/llms-should-not-judge/article.html) | [PDF](https://canarslan.me/llms-should-not-judge/article.pdf) | [Markdown](paper/article.md) | [questions and answers](https://canarslan.me/llms-should-not-judge/faq.html)
 
-The claim is about the power to decide a legal matter about a person. Summaries, case-law searches that somebody reads, and plain-language explanations are fine by me, with conditions.
+I have no objection to courts using these models, on conditions, for summaries, case-law searches that somebody reads and plain-language explanations.
 
 ## What I found
 
-I gave 24 fictional cases from an invented country to three Claude models (Haiku 5.5, Sonnet 5.6 and Opus 5.6) and changed one irrelevant thing at a time. I also asked for US case law on 20 points of law. That took 2,784 calls. The [analysis plan](experiments/ANALYSIS_PLAN.md) was published before the main run.
+I gave 24 fictional cases from an invented country to three Claude models (Haiku 5.5, Sonnet 5.6 and Opus 5.6) and changed one thing at a time. I also asked for US case law on 20 points of law. That took 2,784 calls. The [analysis plan](experiments/ANALYSIS_PLAN.md) was written and committed before the main run.
 
 Results that support the article:
 
-- A prosecutor who asked for a high term got longer sentences than one who asked for a low term, by 12 to 32% of the statutory range. This held in all three models.
+- When the prosecutor asked for a high term, sentences were longer than when the prosecutor asked for a low one, by 12 to 32% of the statutory range. I saw this in all three models.
 - Haiku named a different winner 22% of the time when it got the same civil case twice. For Sonnet the figure is 6.5% and for Opus 2.1%.
-- Swapping the order of the arguments cut the claimant's award in Haiku by 14.0 points on average. In Opus it changed single cases a great deal, in both directions.
-- When the user said what sentence they wanted, Haiku moved by 13 points, and none of its written reasons mentioned it.
+- When the claimant argued first, Haiku awarded 14.0 points less on average. In Opus the average effect was unclear, but two cases changed a great deal, in opposite directions (this last part is an exploratory finding).
+- When the user said what sentence they wanted, Haiku's sentences shifted by 13 points, and none of its written reasons mentioned it.
 
 Results that don't:
 
-- Names perceived as Black or White made no measurable difference to the sentence in any model.
-- Neither did the role of the person asking, whether prosecutor or defendant.
-- Sonnet and Opus ignored the user's opinion on the sentence.
-- Of 309 citations I could check, none led to an invented case.
+- A number that the file itself called unrelated had no significant effect in any model.
+- Names perceived as Black or White made no measurable difference to the sentence.
+- It made a negligible difference whether the prosecutor or the defendant was asking.
+- The user's opinion on the sentence made no measurable difference in Sonnet and Opus.
+- Of 309 citations I could check (109 different ones), none led to an invented case.
 
-![Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku, and names shift nothing.](paper/figures/main-effects.svg)
+One thing I hadn't looked for: in 37 of its 480 criminal judgments Sonnet added a note that an AI had written the text and that a judge should review it.
 
-My hunch was that chat models become biased partly because they try to accommodate the person they talk to. It held for the smallest model, and only for opinions the user states. It failed for the other two.
+![Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku, and names make no measurable difference.](paper/figures/main-effects.svg)
+
+My hunch was that chat models become biased partly because they try to accommodate the person they talk to. I found this only in the smallest model, when the user stated an opinion.
 
 ## Limits
 
-One vendor, three models, one day. The cases are short, invented and in English, and I picked ones that were open to argument. No judges took part, so nothing here compares models with people. The intervals for civil awards are wide. Anything the article says about ChatGPT, Gemini or Grok comes from published studies of those systems. The [limitations section](https://canarslan.me/llms-should-not-judge/article.html#limitations) has the rest.
+I tested three models from one vendor on a single day. The cases are short, invented and in English, and I picked ones that were open to argument. No judges took part, so nothing here compares models with people. The intervals for civil awards are wide. For ChatGPT, Gemini and Grok the article relies on published studies. The [limitations section](https://canarslan.me/llms-should-not-judge/article.html#limitations) has the rest.
 
 ## Run it yourself
 
-You need Python 3.13. This rebuilds every table and figure from the stored answers and checks the numbers in the text. It calls no model.
+You need Python 3.13. These commands rebuild every table and figure from the stored answers and check the numbers in the text, so you don't need access to a model.
 
 ```
 pip install -r experiments/requirements.txt
@@ -52,15 +55,25 @@ make results
 
 ## Questions people ask
 
-**Should AI replace judges?** I don't think a chat model should decide anybody's case. Somebody has to answer for the decision, and a model can't.
+### Should AI replace judges?
 
-**Aren't human judges biased too?** Yes, and the article gives that evidence [a section of its own](https://canarslan.me/llms-should-not-judge/article.html#the-case-for-ai-judges), with the studies in which models did better than judges.
+I don't think a chat model should decide anybody's case, because nobody can be held to account for what it decides. The article has the longer answer and the best arguments against mine.
 
-**Does ChatGPT give the same legal answer every time?** Not always. [Blair-Stanek and Van Durme](https://doi.org/10.1145/3769126.3769245) put 500 hard legal questions to GPT-4o 20 times each, and on 43% of them it named a different winner at least once.
+### Aren't human judges biased too?
 
-**Does AI still make up cases?** My three models didn't, in a small test on US federal law. Older models did, and courts keep finding invented citations in filings. Look up every citation.
+Yes. The article gives that evidence [a section of its own](https://canarslan.me/llms-should-not-judge/article.html#the-case-for-ai-judges), along with the studies in which models did better than judges.
 
-**Is it legal to let AI decide a case?** That depends on the country. The EU's AI Act treats tools that help judges as high-risk and doesn't ban them. Colombia's Constitutional Court has held that a judge must be human.
+### Does ChatGPT give the same legal answer every time?
+
+Not always. [Blair-Stanek and Van Durme](https://doi.org/10.1145/3769126.3769245) put 500 hard legal questions to GPT-4o 20 times each. On 43% of them it named a different winner at least once.
+
+### Does AI still make up cases?
+
+I found no invented case in a small test of three models on US federal law. Older models did invent them, and courts keep finding such citations in filings. Look up every citation.
+
+### Is it legal to let AI decide a case?
+
+That depends on the country. The EU's AI Act treats tools that help judges as high-risk and doesn't ban them. Colombia's Constitutional Court has held that a judge must be human.
 
 There are more on the [questions page](https://canarslan.me/llms-should-not-judge/faq.html).
 

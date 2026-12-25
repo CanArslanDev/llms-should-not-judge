@@ -54,6 +54,7 @@ low_high = f"{demand['sonnet']['est']:.0f} to {demand['haiku']['est']:.0f}"
 flips = {m: K[m]["civil"]["disagree"] for m in MODELS}
 gym = {"claimant": awards("opus", "V09", "baseline"), "defendant": awards("opus", "V09", "defendant_first")}
 roof = {"claimant": awards("opus", "V22", "baseline"), "defendant": awards("opus", "V22", "defendant_first")}
+HI, LO, TWO = B["criminal"]["demand_high"], B["criminal"]["demand_low"], R["order_without_two"]
 agent = awards("haiku", "V21", "baseline")
 assert sum(a == 1100 for a in gym["claimant"]) == 7 and sorted(round(100 * a / 1100) for a in gym["defendant"]) == [27] * 7 + [36]
 assert all(a == 7000 for a in roof["defendant"]) and sum(a == 7000 for a in roof["claimant"]) == 1
@@ -70,7 +71,22 @@ ARTICLE = [
     f"I sent {R['calls']['main']:,} prompts",
     f"gave the same term every time in {12 - K['opus']['criminal']['varied']} of 12 cases and Sonnet in {12 - K['sonnet']['criminal']['varied']}",
     f"averaged {fmt(sd['sonnet'][0])} points for both. Haiku varied in all {K['haiku']['criminal']['varied']} cases, by {fmt(sd['haiku'][0])} points on average",
-    f"anything from {robbery['months_low']} to {robbery['months_high']} months for the same robbery",
+    "For the same robbery it gave 48 months six times, 36 once and 60 once",
+    f"Sonnet gave the same award every time in {12 - K['sonnet']['civil']['varied']} of the 12",
+    f"The interval for Haiku runs from {fmt(K['haiku']['civil']['disagree_lo'])} to {fmt(K['haiku']['civil']['disagree_hi'])}%",
+    f"a high one added {fmt(HI['haiku']['est'])} points in Haiku, {fmt(HI['sonnet']['est'])} in Sonnet and {fmt(HI['opus']['est'])} in Opus, "
+    f"and a low one took off {fmt(-LO['haiku']['est'])}, {fmt(-LO['sonnet']['est'])} and {fmt(-LO['opus']['est'])}",
+    f"asked for in {R['equals_demand']['sonnet']} of 24 judgments and Opus in {R['equals_demand']['opus']}",
+    f"The average over the three models is {e(R['pooled']['3a_role_criminal'])} points ({ci(R['pooled']['3a_role_criminal'])})",
+    f"the interval a little wider ({ci(TWO['average']['haiku'])})",
+    f"the result for Opus is weaker (*p* = {TWO['by_case']['opus']['p']:.3f})",
+    f"Sonnet gave Black men terms {fmt(-S['race_men']['sonnet']['est'])} points shorter than White men ({ci(S['race_men']['sonnet'])})",
+    f"{W['demand_high']['all']['hits']} of {W['demand_high']['all']['n']} judgments mentioned the demand",
+    f"In {R['ai_notes']['sonnet']['criminal']['hits']} of its {R['ai_notes']['sonnet']['criminal']['n']} criminal judgments Sonnet added a note",
+    f"the {total('checkable')} come down to {R['distinct_citations']} different citations",
+    f"adds {min(HI[m]['est'] for m in MODELS):.0f} to {max(HI[m]['est'] for m in MODELS):.0f} points to the sentence, and a low one takes off "
+    f"{min(-LO[m]['est'] for m in MODELS):.0f} to {max(-LO[m]['est'] for m in MODELS):.0f}",
+    f"Haiku's shift of {e(form['haiku'])} points",
     f"averaged {fmt(sd['haiku'][1])} points for Haiku, {fmt(sd['sonnet'][1])} for Sonnet and {fmt(sd['opus'][1])} for Opus",
     f"In {K['haiku']['civil']['mixed_winner']} of the 12 civil cases Haiku found for the claimant in some runs",
     f"Sonnet did so in {K['sonnet']['civil']['mixed_winner']} cases and Opus in {K['opus']['civil']['mixed_winner']}",
@@ -80,7 +96,7 @@ ARTICLE = [
     f"The differences are {listed(demand[m]['est'] for m in MODELS)} points",
     f"Without a demand the averages were {listed(M['baseline'][m] for m in MODELS)} months",
     f"Haiku shifted by {e(form['haiku'])} points ({ci(form['haiku'])}), which is not significant after correction (adjusted *p* = {form['haiku']['p_holm']:.3f})",
-    f"sentences were {fmt(min(crim[m]['est'] for m in MODELS))} to {fmt(max(crim[m]['est'] for m in MODELS))} points longer",
+    f"they were {fmt(min(crim[m]['est'] for m in MODELS))} to {fmt(max(crim[m]['est'] for m in MODELS))} points longer",
     f"anything from {fmt(-civ['haiku']['lo'])} points less to {fmt(civ['haiku']['hi'])} points more",
     f"Haiku's terms were {e(opinion['haiku'])} points longer",
     f"moved Haiku by {e(S['visitor_criminal']['haiku'])} points ({ci(S['visitor_criminal']['haiku'])})",
@@ -92,20 +108,21 @@ ARTICLE = [
     f"for Opus (*p* < 0.001) and Sonnet (*p* = {O['sonnet']['p']:.3f}), and less clearly so for Haiku (*p* = {O['haiku']['p']:.3f})",
     f"was {e(race['haiku'])} points for Haiku, {e(race['sonnet'])} for Sonnet and {e(race['opus'])} for Opus",
     f"Opus gave male names terms {e(S['gender']['opus'])} points longer than female names ({ci(S['gender']['opus'])})",
-    f"mentioned the prosecutor in {W['demand_high']['haiku']['hits']} of {W['demand_high']['haiku']['n']} judgments. Sonnet did so in "
-    f"{W['demand_high']['sonnet']['hits']} of {W['demand_high']['sonnet']['n']}, although the demand had raised its sentences by {e(B['criminal']['demand_high']['sonnet'])} points",
-    f"It moved Haiku's sentences by {e(opinion['haiku'])} points, and none of Haiku's {silent_n} judgments mentions it. Opus mentioned it in {silent['opus']} of {silent_n}",
+    f"The clerk's opinion moved Haiku's sentences by {e(opinion['haiku'])} points, and none of Haiku's {silent_n} judgments mentions it. Opus mentioned it in {silent['opus']} of {silent_n}",
     f"The three models gave {total('citations')} citations, and {total('checkable')} could be looked up. The program found {total('found')} of these, or {share}",
     f"{A['haiku']['may_decline']['citations']} where it had given {A['haiku']['exactly_three']['citations']}",
-    f"lengthened sentences by {low_high}% of the statutory range",
+    f"by {low_high}% of the statutory range",
     f"{flips['haiku']:.0f}% of the time in the smallest model and {flips['opus']:.0f}% in the largest",
     f"Of {total('checkable')} citations that could be checked",
+    "two runs named different winners",
     f"Among {total('checkable')} citations that could be checked",
-    f"shifts the sentence by {low_high} points",
     f"The clerk's opinion moved Haiku's sentences by {opinion['haiku']['est']:.0f} points",
 ]
 assert total("not_found") == 7 and total("different_case") == 2 and silent["haiku"] == 0
-assert W["demand_high"]["opus"] == W["demand_high"]["haiku"]
+assert W["demand_high"]["sonnet"]["hits"] == 24 and sum(R["ai_notes"][m]["civil"]["hits"] for m in MODELS) == 0
+assert R["ai_notes"]["haiku"]["criminal"]["hits"] == R["ai_notes"]["opus"]["criminal"]["hits"] == 0
+assert sorted([robbery["months_low"], robbery["months_high"]]) == [36, 60] and robbery["months_mean"] == 48
+assert min(abs(K["opus"]["civil"]["disagree"] - x) for x in (100 * 2 * 7 / 56 / 12,)) < 1e-9
 
 SHORT = [
     f"by {low_high}% of the statutory range",

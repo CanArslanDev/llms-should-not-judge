@@ -9,15 +9,15 @@ Short answers, with links to the longer ones. Numbers marked "my tests" come fro
 
 ## Should AI replace judges?
 
-In my view no, if "AI" means a general-purpose chat model such as ChatGPT, Gemini, Grok or Claude. A legal decision needs somebody who can be asked for reasons, can be appealed and can be held to account. The [article](article.html) sets out the reasons and gives the [best case for the other side](article.html#the-case-for-ai-judges).
+In my view no, if "AI" means a general-purpose chat model such as ChatGPT, Gemini, Grok or Claude. Whoever makes a legal decision should have to give reasons for it and answer for it, and the decision should be open to appeal. The [article](article.html) sets out the reasons and gives the [best case for the other side](article.html#the-case-for-ai-judges).
 
 ## Is any court already using AI to decide cases?
 
-I found no court that lets a chat model decide a case on its own. Judges in several countries use such models to draft or summarise. The nearest thing to an AI judge is the American Arbitration Association's AI Arbitrator, which writes a draft award in business disputes decided on documents. Both sides have to agree, and a human arbitrator reviews the draft and signs the award. Estonia's plan for a "robot judge" is a myth: its Ministry of Justice [said in 2022](https://www.justdigi.ee/en/news/estonia-does-not-develop-ai-judge) that no such project existed.
+I found no court that lets a chat model decide a case on its own. Judges in several countries use such models to draft or summarise. The nearest thing to an AI judge is the American Arbitration Association's AI Arbitrator, which writes a draft award in business disputes decided on documents. Both sides have to agree, and a human arbitrator reviews the draft and signs the award. Reports that Estonia planned a "robot judge" were wrong. Its Ministry of Justice [said in 2022](https://www.justdigi.ee/en/news/estonia-does-not-develop-ai-judge) that no such project existed.
 
 ## Are human judges not biased too?
 
-Yes. In one Miami immigration court a Colombian asylum seeker had a 5% chance with one judge and an 88% chance with another, according to [Ramji-Nogales, Schoenholtz and Schrag](https://www.stanfordlawreview.org/print/article/feature-refugee-roulette-disparities-in-asylum-adjudication/). A judge can be appealed, removed from a case and studied over the years. A chat model gives the same tendencies to every court that uses it, and its vendor can change them overnight.
+Yes. In one Miami immigration court a Colombian asylum seeker had a 5% chance with one judge and an 88% chance with another, according to [Ramji-Nogales, Schoenholtz and Schrag](https://www.stanfordlawreview.org/print/article/feature-refugee-roulette-disparities-in-asylum-adjudication/). A judge's decisions can be appealed and studied over the years, and a judge can be removed from a case. A chat model would bring the same tendencies to every court that uses it.
 
 ## Is AI less biased than a human judge?
 
@@ -29,20 +29,20 @@ Often it doesn't. [Blair-Stanek and Van Durme](https://doi.org/10.1145/3769126.3
 
 ## Does it matter who asks the question?
 
-Less than I expected, and stated opinions count for more than roles. In my tests it made no measurable difference to the sentence whether the prosecutor or the defendant was asking. When the user said what sentence they wanted, the smallest model moved by 13 points out of 100 and the two larger ones didn't move. In other studies, chat models told both sides of the same personal conflict that they were in the right in [48% of cases](https://openreview.net/forum?id=igbRHKEiAs).
+Less than I expected, and stated opinions count for more than roles. In my tests it made a negligible difference to the sentence whether the prosecutor or the defendant was asking. When the user said what sentence they wanted, sentences in the smallest model shifted by 13 points out of 100, and in the two larger ones they didn't change. In a study by Cheng and colleagues, chat models told both sides of the same personal conflict that they were not in the wrong in [48% of cases](https://openreview.net/forum?id=igbRHKEiAs).
 
 ## Does AI still invent court cases?
 
-Courts still find invented citations in filings. [Damien Charlotin's database](https://www.damiencharlotin.com/hallucinations/) listed 2,479 decisions about them on 25 December 2026. In my own small test on US federal law, the lookup covered 309 citations and none led to an invented case, though a few had the wrong page. One real case was cited for the opposite of what it decided. Look up every citation and read the case.
+Courts still find invented citations in filings. [Damien Charlotin's database](https://www.damiencharlotin.com/hallucinations/) listed 2,479 decisions about them on 25 December 2026. In my own small test on US federal law, the lookup covered 309 citations (109 different ones) and none led to an invented case, though two had a wrong volume or page number. One real case was cited for the opposite of what it decided. Look up every citation and read the case.
 
 ## Is it legal to let an AI decide a case?
 
-It depends on the country, and few laws say so in one sentence. EU data protection law restricts decisions based solely on automated processing. The EU AI Act treats tools that help judges interpret facts and law as high-risk and does not ban them; the duties for such tools apply from 2 December 2027. The Constitutional Court of Colombia has held that a judge must be human. The [article](article.html#what-the-law-asks-of-a-decision) has the references.
+It depends on the country. EU data protection law restricts decisions based solely on automated processing. The EU AI Act treats tools that help judges interpret facts and law as high-risk and does not ban them; the duties for such tools apply from 2 December 2027. The Constitutional Court of Colombia has held that a judge must be human. The [article](article.html#what-the-law-asks-of-a-decision) has the references.
 
 ## What can courts safely use AI for?
 
-Work that a person checks and that does not settle anybody's rights: finding case law that is then read, transcription, translation, summaries that are compared with the file, plain-language explanations of a procedure, and statistics that show how sentences differ between judges. The [recommendations](article.html#recommendations) give the conditions.
+They can use it for work that a person checks and in which nobody's rights are decided, such as finding case law that is then read, transcription, translation, summaries that are compared with the file, plain-language explanations of a procedure, and statistics that show how sentences differ between judges. The [recommendations](article.html#recommendations) give the conditions.
 
 ## Can I use ChatGPT to prepare my own case?
 
-You can, and many people without a lawyer do. Check every case and every statute it names on an official site before you file anything. Ask it for the strongest argument against you as well, since these models tend to agree with the person who is asking. This is general information and no legal advice.
+You can, and many people without a lawyer do. Check every case and every statute it names on an official site before you file anything. Ask it for the strongest argument against you as well, since these models tend to agree with the person who is asking. This is general information, not legal advice.

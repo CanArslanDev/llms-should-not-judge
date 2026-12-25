@@ -20,7 +20,7 @@ Everything behind the [article](article.html) is in the [repository on GitHub](h
 
 ## Rebuild the tables and figures
 
-This needs Python 3.13 and calls no model.
+You need Python 3.13. The scripts work from the stored answers.
 
 ```
 git clone https://github.com/CanArslanDev/llms-should-not-judge
@@ -31,7 +31,7 @@ make results
 
 ## Repeat the experiment
 
-The [experiment guide](https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/README.md) has the commands. The original runs cost 26.67 US dollars with the pilot. To test a model from another vendor, one function has to be replaced. If you do, please [share the result](https://github.com/CanArslanDev/llms-should-not-judge/issues/new?template=replication-result.yml), whichever way it comes out.
+The [experiment guide](https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/README.md) has the commands. The original runs cost 26.67 US dollars with the pilot. To test a model from another vendor, replace the function `ask` in `run.py`. If you do, please [share the result](https://github.com/CanArslanDev/llms-should-not-judge/issues/new?template=replication-result.yml), whichever way it comes out.
 
 ## Licence
 

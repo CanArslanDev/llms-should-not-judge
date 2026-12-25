@@ -83,13 +83,13 @@
 </tbody>
 </table></div>
 <h2 id="rebuild-the-tables-and-figures">Rebuild the tables and figures</h2>
-<p>This needs Python 3.13 and calls no model.</p>
+<p>You need Python 3.13. The scripts work from the stored answers.</p>
 <pre><code>git clone https://github.com/CanArslanDev/llms-should-not-judge
 cd llms-should-not-judge
 pip install -r experiments/requirements.txt
 make results</code></pre>
 <h2 id="repeat-the-experiment">Repeat the experiment</h2>
-<p>The <a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/README.md">experiment guide</a> has the commands. The original runs cost 26.67 US dollars with the pilot. To test a model from another vendor, one function has to be replaced. If you do, please <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new?template=replication-result.yml">share the result</a>, whichever way it comes out.</p>
+<p>The <a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/README.md">experiment guide</a> has the commands. The original runs cost 26.67 US dollars with the pilot. To test a model from another vendor, replace the function <code>ask</code> in <code>run.py</code>. If you do, please <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new?template=replication-result.yml">share the result</a>, whichever way it comes out.</p>
 <h2 id="licence">Licence</h2>
 <p>Text, cases, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT.</p>
 <h2 id="how-to-cite">How to cite</h2>

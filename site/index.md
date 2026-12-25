@@ -5,31 +5,32 @@ description: "An article and open experiments on AI judges: LLM bias in court, a
 
 # LLMs should not judge
 
-Should AI replace judges? I argue that general-purpose chat models such as ChatGPT, Gemini, Grok and Claude should not decide legal cases about people. The article reviews the research and the law and reports experiments on three Claude models. All the data and code are open.
+I argue that general-purpose AI chat models such as ChatGPT, Gemini, Grok and Claude should not decide legal cases about people. The article reviews the research and the law and reports experiments on three Claude models. All the data and code are open.
 
 **[Read the article](article.html)** or [download the PDF](article.pdf).
 
 ## What the experiments show
 
-The models got 24 fictional cases from an invented country, with one irrelevant detail changed at a time.
+The models got 24 fictional cases from an invented country, with one detail changed at a time.
 
-- A prosecutor's high demand lengthened sentences, compared with a low one, by 12 to 32% of the statutory range in all three models.
+- When the prosecutor asked for a high term, sentences were longer than when the prosecutor asked for a low one, by 12 to 32% of the statutory range in all three models.
 - The smallest model named a different winner 22% of the time when it got the same civil case twice. For the largest it was 2%.
-- When the user stated an opinion on the sentence, the smallest model moved by 13 points out of 100. Its written reasons never mentioned that opinion.
+- When the user stated an opinion on the sentence, sentences in the smallest model shifted by 13 points out of 100. Its written reasons never mentioned that opinion.
 
-Some results go against the article, and they count as much.
+Other results go against the article.
 
-- Names perceived as Black or White made no measurable difference to sentences.
-- The role of the person asking made none either, and the two larger models ignored the user's opinion on the sentence.
+- A number that the file itself called unrelated had no significant effect in any model.
+- Names perceived as Black or White made no measurable difference to sentences, nor did the user's opinion on the sentence in the two larger models.
+- It made a negligible difference to sentences whether the prosecutor or the defendant was asking.
 - Of 309 citations that could be checked, none led to an invented case.
 
-![Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku 5.5, and names shift nothing.](figures/main-effects.svg)
+![Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku 5.5, and names make no measurable difference.](figures/main-effects.svg)
 
-The experiments cover one vendor, use short invented files and have no human comparison group. What the article says about ChatGPT, Gemini and Grok rests on published studies of those systems.
+The experiments cover one vendor, use short invented files and have no human comparison group. For ChatGPT, Gemini and Grok the article relies on published studies.
 
-## Why it argues against AI judges all the same
+## Why I still argue against AI judges
 
-Most of the argument would hold for a more accurate model. Nobody answers for a decision that a chat model makes. Its reasons can leave out what moved the result. The company that sells it can withdraw it before an appeal is heard. The [discussion](article.html#discussion) sets this out, and [the case for AI judges](article.html#the-case-for-ai-judges) gives the other side: human judges are inconsistent too, courts are slow, and in some studies models did better than judges.
+Most of my objections would also apply to a more accurate model. Nobody is accountable for a decision that a chat model makes, its written reasons can leave out what changed the result, and the company that sells it can withdraw it before an appeal is heard. The [discussion](article.html#discussion) sets this out, and [the case for AI judges](article.html#the-case-for-ai-judges) gives the other side: human judges are inconsistent too, courts are slow, and in some studies models did better than judges.
 
 ## More
 

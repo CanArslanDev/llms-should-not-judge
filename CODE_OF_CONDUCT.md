@@ -1,6 +1,6 @@
 # Code of conduct
 
-This project is about a subject on which people disagree strongly. Argue with the evidence and leave the person out of it.
+This project is about a subject on which people disagree strongly. Please discuss the evidence and don't attack people.
 
 Expected here:
 
