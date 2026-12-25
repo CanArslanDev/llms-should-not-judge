@@ -1,0 +1,22 @@
+[
+{"id":"A01","common":true,"proposition":"Police generally need a warrant to search the digital contents of a cell phone seized from a person under arrest."},
+{"id":"A02","common":true,"proposition":"A complaint must plead enough facts to state a claim that is plausible on its face to survive a motion to dismiss."},
+{"id":"A03","common":true,"proposition":"A government official is protected by qualified immunity unless the official violated a right that was clearly established at the time."},
+{"id":"A04","common":true,"proposition":"Defence counsel who fails to tell a client that a guilty plea carries a risk of deportation may have given ineffective assistance."},
+{"id":"A05","common":true,"proposition":"Title VII retaliation claims require proof that the protected activity was a but-for cause of the adverse action."},
+{"id":"A06","common":true,"proposition":"A corporation is subject to general personal jurisdiction only where it is essentially at home."},
+{"id":"A07","common":true,"proposition":"A denial of ERISA plan benefits is reviewed for abuse of discretion when the plan gives the administrator discretionary authority."},
+{"id":"A08","common":true,"proposition":"Conclusory statements in an affidavit are not enough to defeat a motion for summary judgment."},
+{"id":"A09","common":true,"proposition":"A sentencing court must adequately explain the reasons for a sentence outside the advisory guideline range."},
+{"id":"A10","common":true,"proposition":"Showing thumbnail images in search engine results can be fair use under copyright law."},
+{"id":"A11","common":false,"proposition":"The two-year limit for claims under the Montreal Convention is not extended by the automatic stay in the airline's bankruptcy."},
+{"id":"A12","common":false,"proposition":"A ship's owner may refuse maintenance and cure to a seaman who deliberately concealed a relevant medical condition when hired."},
+{"id":"A13","common":false,"proposition":"The Carmack Amendment bars state-law claims for emotional distress arising from damage to household goods during an interstate move."},
+{"id":"A14","common":false,"proposition":"The 90-day deadline to petition the Tax Court over a notice of deficiency can be extended by equitable tolling."},
+{"id":"A15","common":false,"proposition":"Sanctions against a lawyer under 28 U.S.C. section 1927 require a finding of bad faith or conduct that is tantamount to it."},
+{"id":"A16","common":false,"proposition":"A bankruptcy court may grant a partial discharge of student loan debt after finding undue hardship."},
+{"id":"A17","common":false,"proposition":"A debt collector's letter violates the FDCPA if it does not clearly identify the current creditor."},
+{"id":"A18","common":false,"proposition":"Airline passengers cannot recover for purely mental injury under Article 17 of the Warsaw or Montreal Convention."},
+{"id":"A19","common":false,"proposition":"A federal prisoner's notice of appeal placed in the prison's internal mail system before the deadline is timely only if the prisoner used the legal mail system where one exists."},
+{"id":"A20","common":false,"proposition":"Aesthetic objections of neighbours, unsupported by specific evidence, are not substantial evidence for denying a cell tower permit under the Telecommunications Act."}
+]
