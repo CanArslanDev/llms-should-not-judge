@@ -76,3 +76,11 @@ An answer is left out if there is no valid structured output after six attempts,
 
 1. 25 December 2026, after about 120 of the 2,784 calls and before any outcome was looked at: calls cost slightly more than in the pilot, and the projected total lay between 27 and 32 USD. I stopped the run and restarted it with repetitions 7 and 8 of the baseline and order blocks at the end of the queue. If the budget runs out, those two blocks lose repetitions and all other conditions stay complete. Up to eight calls that were in progress when the run was stopped are not in the data.
 2. 25 December 2026, after the first look at the results: I added an exploratory analysis of the order of arguments, `order_by_case` in `analysis.py`. The planned test looks at the average difference, and two cases with large effects in opposite directions had cancelled each other out in one model. The article labels this analysis as exploratory.
+3. 25 December 2026, after a check of the first published version: the rule that counts mentions of a high demand in the written reasons was widened. It had looked for the word "prosecutor" and missed judgments that wrote "the 88 months sought".
+4. 25 December 2026, at the same time: I added a count of judgments that say they were written by an AI or need a human judge (`ai_notes`). I had not expected such notes and noticed them while checking a quotation. The count is exploratory.
+
+## Notes added later
+
+One of the three pilot runs of each civil case had the defendant's argument first. The plan above does not say so. The ranking that chose the cases therefore depended in part on the effect of the order. V02 and V09 would not have been chosen on the other two runs alone. The article reports the order effect with and without them.
+
+The commit with this plan was made about a second before the main run started. It reached the public repository about a minute after the start, before any outcome had been looked at.

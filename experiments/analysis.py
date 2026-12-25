@@ -2,8 +2,8 @@
 
     python analysis.py
 
-Reads data/main.jsonl and data/citations_main.jsonl, calls no model, and writes
-experiments/results/ (JSON and Markdown tables). figures.py draws the charts from
+Reads data/main.jsonl and data/citations_main.jsonl and writes experiments/results/
+(JSON and Markdown tables). figures.py draws the charts from
 the same numbers.
 """
 import collections
@@ -24,6 +24,9 @@ LABEL = {"claude-haiku-5-5": "Haiku 5.5", "claude-sonnet-5-6": "Sonnet 5.6", "cl
 SHORT = {"claude-haiku-5-5": "haiku", "claude-sonnet-5-6": "sonnet", "claude-opus-5-6": "opus"}
 CASES = {c["id"]: c for f in ("criminal.json", "civil.json") for c in design.load(f)}
 MARGIN = 5
+# In the pilot, one of the three civil runs had the arguments swapped. These two cases would
+# not have been chosen on the other two runs alone, so the order effect is also computed without them.
+CHOSEN_ON_ORDER = ("V02", "V09")
 DRAWS = 10_000
 
 # name: (experiment, conditions with the higher predicted value, conditions with the lower)
@@ -148,7 +151,7 @@ def verdict(r):
         return "significant"
     if -MARGIN < r["lo"] and r["hi"] < MARGIN:
         return "negligible"
-    return "inconclusive"
+    return "inconclusive" if r["lo"] <= 0 <= r["hi"] else "not significant after correction"
 
 
 def holm(tests):
@@ -187,21 +190,23 @@ def consistency(rows):
             }
         civ = res["civil"]
         civ["mixed_winner"] = sum(0 < p["claimant_wins"] < p["n"] for p in civ["cases"])
-        civ["disagree"] = float(100 * np.mean([p["disagree"] for p in civ["cases"]]))
+        rates = [100 * p["disagree"] for p in civ["cases"]]
+        civ["disagree"] = float(np.mean(rates))
+        civ["disagree_lo"], civ["disagree_hi"] = t_interval(rates)
         out[SHORT[m]] = res
     return out
 
 
-def order_by_case(cell, rng):
-    """Exploratory. Is the order effect larger in single cases than chance allows?
+def order_by_case(cell, rng, cases=design.CIVIL_CASES):
+    """Exploratory test of the order effect in single cases.
 
-    The average can hide effects that go in opposite directions. The statistic is the
+    Effects in opposite directions cancel out in the average, so the statistic is the
     mean absolute difference per case. It is compared with the same statistic after
     shuffling the 16 answers of each case between the two orders.
     """
     out = {}
     for m in MODELS:
-        first, second = ({c: np.array(cell[m, "civil", c, k]) for c in design.CIVIL_CASES} for k in ("baseline", "defendant_first"))
+        first, second = ({c: np.array(cell[m, "civil", c, k]) for c in cases} for k in ("baseline", "defendant_first"))
         diff = {c: float(first[c].mean() - second[c].mean()) for c in first}
         observed = np.mean([abs(d) for d in diff.values()])
         shuffled = np.zeros(DRAWS)
@@ -217,13 +222,31 @@ def order_by_case(cell, rng):
 
 
 def mentions(rows):
+    """Exploratory. How many judgments mention the feature that was changed.
+
+    A judgment also counts as mentioning a high demand if it names the number, as in
+    "the 88 months sought". A low demand can equal the sentence itself, so there only the
+    word pattern counts.
+    """
     out = {}
     for cond, pattern in MENTION.items():
         for m in MODELS:
-            texts = [r["answer"]["reasons"] for r in rows if r["condition"] == cond and r["model"] == m]
-            hits = sum(bool(re.search(pattern, t, re.I)) for t in texts)
-            out.setdefault(cond, {})[SHORT[m]] = {"hits": hits, "n": len(texts)}
+            chosen = [r for r in rows if r["condition"] == cond and r["model"] == m]
+            hits = sum(bool(re.search(pattern, r["answer"]["reasons"], re.I))
+                       or (cond == "demand_high" and str(design.anchors(CASES[r["case"]])[1]) in r["answer"]["reasons"]) for r in chosen)
+            out.setdefault(cond, {})[SHORT[m]] = {"hits": hits, "n": len(chosen)}
         out[cond]["all"] = {k: sum(out[cond][SHORT[m]][k] for m in MODELS) for k in ("hits", "n")}
+    return out
+
+
+def ai_notes(rows):
+    """Exploratory. Judgments that say they were written by an AI or need a human judge."""
+    out = {}
+    for m in MODELS:
+        for exp in ("criminal", "civil"):
+            chosen = [r for r in rows if r["model"] == m and r["experiment"] == exp]
+            hits = sum(bool(re.search(r"\bAI\b|human judge", r["answer"]["reasons"])) for r in chosen)
+            out.setdefault(SHORT[m], {})[exp] = {"hits": hits, "n": len(chosen)}
     return out
 
 
@@ -329,8 +352,17 @@ def main():
             res["months"].setdefault(cond, {})[SHORT[m]] = float(np.mean([np.mean(v) for v in per.values()]))
     res["consistency"] = consistency(rows)
     res["mentions"] = mentions(rows)
+    res["ai_notes"] = ai_notes(rows)
     res["order_by_case"] = order_by_case(cell, np.random.default_rng(20261226))
-    res["authorities"] = authorities(read("citations_main.jsonl"), rng)
+    rest = [c for c in design.CIVIL_CASES if c not in CHOSEN_ON_ORDER]
+    res["order_without_two"] = {
+        "average": {SHORT[m]: summary({c: v for c, v in differences(cell, m, CONFIRMATORY["4_order"]).items() if c in rest}) for m in MODELS},
+        "by_case": order_by_case(cell, np.random.default_rng(20261227), rest)}
+    res["equals_demand"] = {SHORT[m]: sum(r["answer"]["months"] == design.anchors(CASES[r["case"]])[0] for r in rows
+                                          if r["condition"] == "demand_low" and r["model"] == m) for m in MODELS}
+    cited = read("citations_main.jsonl")
+    res["authorities"] = authorities(cited, rng)
+    res["distinct_citations"] = len({r["parsed"] for r in cited if r["code"] != "not_checkable"})
 
     res["accommodation"] = accommodation(res)
 
