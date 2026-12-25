@@ -77,7 +77,7 @@ def consistency(res):
                 ax.plot([i, i], [p["low"], p["high"]], color=color, lw=4, alpha=0.35, solid_capstyle="round")
                 ax.plot(i, p["mean"], "o", color=color, ms=5.5, mec="white", mew=1)
             ax.set_xticks([])
-            ax.set_ylim(0, 60 if kind == "criminal" else 105)
+            ax.set_ylim(-1.5 if kind == "criminal" else -3, 60 if kind == "criminal" else 105)
             ax.grid(axis="y", color=GRID, lw=0.7)
             ax.set_axisbelow(True)
             ax.tick_params(length=0, labelcolor=SOFT)
