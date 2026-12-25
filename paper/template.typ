@@ -9,7 +9,7 @@
 #show heading.where(level: 1): it => block(above: 1.8em, below: 0.9em, text(size: 14pt, it))
 #show heading.where(level: 2): it => block(above: 1.4em, below: 0.7em, text(size: 11.5pt, it))
 #show link: set text(fill: rgb("#1b4f8f"))
-#show figure: set block(breakable: true)
+#show figure: set block(breakable: false)
 #show figure.caption: it => align(left, text(size: 9pt, it.body))
 #show figure.where(kind: image): set figure(supplement: none, numbering: none)
 #show table: set text(size: 8.2pt)

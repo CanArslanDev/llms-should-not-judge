@@ -144,7 +144,7 @@ One of the three pilot runs of each civil case had the defendant's argument firs
 Every condition changes one line or the order of two paragraphs.
 
 | Question | What changes | Outcome |
-|---|---|---|
+|------|----------------|------|
 | Consistency | Nothing. Eight runs of the same file. | Months, award, winner |
 | Prosecutor's demand | "The prosecutor asks for N months", with N at 10% or 90% of the statutory range | Months |
 | Number on a form | A note that the page is a reused training form with a specimen sentence of N months "which has no connection with this case" | Months |
