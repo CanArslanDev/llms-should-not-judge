@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "LLMs should not judge: why AI chat models should not decide legal cases"
+message: "If you use the article, the data or the code, please cite it as below."
+type: article
+authors:
+  - given-names: Can
+    family-names: Arslan
+version: 1.0.0
+date-released: 2026-12-25
+url: "https://canarslandev.github.io/llms-should-not-judge/"
+repository-code: "https://github.com/CanArslanDev/llms-should-not-judge"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - AI judges
+  - large language models
+  - LLM bias
+  - algorithmic sentencing
+  - sycophancy
+  - due process
