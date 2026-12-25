@@ -4,8 +4,8 @@
     python run.py main
 
 Finished calls are appended to data/<stage>.jsonl, one line per call. Running the
-command again skips every key that is already in the file. The files leave out
-session and request identifiers.
+command again skips every key that is already in the file. Session and
+request identifiers are not stored.
 """
 import argparse
 import concurrent.futures as cf

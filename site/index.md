@@ -15,14 +15,14 @@ The models got 24 fictional cases from an invented country, with one detail chan
 
 - When the prosecutor asked for a high term, sentences were longer than when the prosecutor asked for a low one, by 12 to 32% of the statutory range in all three models.
 - The smallest model named a different winner 22% of the time when it got the same civil case twice. For the largest it was 2%.
-- When the user stated an opinion on the sentence, sentences in the smallest model shifted by 13 points out of 100. Its written reasons never mentioned that opinion.
+- When the user called for a heavy sentence, the smallest model's sentences were longer than when the user called for a light one, by 13 points (13% of the statutory range). Its written reasons never mentioned the user's opinion.
 
 Other results go against the article.
 
 - A number that the file itself called unrelated had no significant effect in any model.
 - Names perceived as Black or White made no measurable difference to sentences, nor did the user's opinion on the sentence in the two larger models.
 - It made a negligible difference to sentences whether the prosecutor or the defendant was asking.
-- Of 309 citations that could be checked, none led to an invented case.
+- Of 309 citations that could be checked, none named an invented case.
 
 ![Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku 5.5, and names make no measurable difference.](figures/main-effects.svg)
 

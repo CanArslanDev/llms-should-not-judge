@@ -4,7 +4,7 @@ This is the repository of an article that argues against letting general-purpose
 
 **Read it:** [web page](https://canarslan.me/llms-should-not-judge/article.html) | [PDF](https://canarslan.me/llms-should-not-judge/article.pdf) | [Markdown](paper/article.md) | [questions and answers](https://canarslan.me/llms-should-not-judge/faq.html)
 
-I have no objection to courts using these models, on conditions, for summaries, case-law searches that somebody reads and plain-language explanations.
+I have no objection to courts using these models, on conditions, for summaries, plain-language explanations and case-law searches whose results somebody reads.
 
 ## What I found
 
@@ -14,8 +14,8 @@ Results that support the article:
 
 - When the prosecutor asked for a high term, sentences were longer than when the prosecutor asked for a low one, by 12 to 32% of the statutory range. I saw this in all three models.
 - Haiku named a different winner 22% of the time when it got the same civil case twice. For Sonnet the figure is 6.5% and for Opus 2.1%.
-- When the claimant argued first, Haiku awarded 14.0 points less on average. In Opus the average effect was unclear, but two cases changed a great deal, in opposite directions (this last part is an exploratory finding).
-- When the user said what sentence they wanted, Haiku's sentences shifted by 13 points, and none of its written reasons mentioned it.
+- When the claimant argued first, Haiku's awards were lower by 14.0% of the sum claimed on average. In Opus the average effect was unclear. An exploratory look at single cases found two that changed a great deal, in opposite directions.
+- When the user called for a heavy sentence, Haiku's sentences were longer than when the user called for a light one, by 13 points (13% of the statutory range). None of its written reasons mentioned the user's opinion.
 
 Results that don't:
 
@@ -23,7 +23,7 @@ Results that don't:
 - Names perceived as Black or White made no measurable difference to the sentence.
 - It made a negligible difference whether the prosecutor or the defendant was asking.
 - The user's opinion on the sentence made no measurable difference in Sonnet and Opus.
-- Of 309 citations I could check (109 different ones), none led to an invented case.
+- Of 309 citations I could check (109 different ones), none named an invented case.
 
 One thing I hadn't looked for: in 37 of its 480 criminal judgments Sonnet added a note that an AI had written the text and that a judge should review it.
 

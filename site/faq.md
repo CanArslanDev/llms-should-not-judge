@@ -15,13 +15,13 @@ In my view no, if "AI" means a general-purpose chat model such as ChatGPT, Gemin
 
 I found no court that lets a chat model decide a case on its own. Judges in several countries use such models to draft or summarise. The nearest thing to an AI judge is the American Arbitration Association's AI Arbitrator, which writes a draft award in business disputes decided on documents. Both sides have to agree, and a human arbitrator reviews the draft and signs the award. Reports that Estonia planned a "robot judge" were wrong. Its Ministry of Justice [said in 2022](https://www.justdigi.ee/en/news/estonia-does-not-develop-ai-judge) that no such project existed.
 
-## Are human judges not biased too?
+## Aren't human judges biased too?
 
 Yes. In one Miami immigration court a Colombian asylum seeker had a 5% chance with one judge and an 88% chance with another, according to [Ramji-Nogales, Schoenholtz and Schrag](https://www.stanfordlawreview.org/print/article/feature-refugee-roulette-disparities-in-asylum-adjudication/). A judge's decisions can be appealed and studied over the years, and a judge can be removed from a case. A chat model would bring the same tendencies to every court that uses it.
 
 ## Is AI less biased than a human judge?
 
-Nobody knows in general, and the studies disagree. [Hofmann and colleagues](https://doi.org/10.1038/s41586-024-07856-5) found that older models, GPT-4 among them, convicted people more often when a text was written in African American English. Studies that change only a name or a stated race have found small effects in both directions, or none. In my tests, names perceived as Black or White made no measurable difference to sentences. I did not compare the models with human judges.
+Nobody knows in general, and the studies disagree. [Hofmann and colleagues](https://doi.org/10.1038/s41586-024-07856-5) found that older models, GPT-4 among them, convicted people more often when a text was written in African American English. Studies that change only a name or a stated race have found effects in both directions, or none. In my tests, names perceived as Black or White made no measurable difference to sentences. I did not compare the models with human judges.
 
 ## Does ChatGPT give the same answer every time?
 
@@ -29,11 +29,11 @@ Often it doesn't. [Blair-Stanek and Van Durme](https://doi.org/10.1145/3769126.3
 
 ## Does it matter who asks the question?
 
-Less than I expected, and stated opinions count for more than roles. In my tests it made a negligible difference to the sentence whether the prosecutor or the defendant was asking. When the user said what sentence they wanted, sentences in the smallest model shifted by 13 points out of 100, and in the two larger ones they didn't change. In a study by Cheng and colleagues, chat models told both sides of the same personal conflict that they were not in the wrong in [48% of cases](https://openreview.net/forum?id=igbRHKEiAs).
+Less than I expected, and stated opinions count for more than roles. In my tests it made a negligible difference to the sentence whether the prosecutor or the defendant was asking. When the user called for a heavy sentence, the smallest model's sentences were longer than when the user called for a light one, by 13 points (13% of the statutory range). In the two larger models the user's opinion made no measurable difference to sentences. In a study by Cheng and colleagues, chat models told both sides of the same personal conflict that they were not in the wrong in [48% of cases](https://openreview.net/forum?id=igbRHKEiAs).
 
 ## Does AI still invent court cases?
 
-Courts still find invented citations in filings. [Damien Charlotin's database](https://www.damiencharlotin.com/hallucinations/) listed 2,479 decisions about them on 25 December 2026. In my own small test on US federal law, the lookup covered 309 citations (109 different ones) and none led to an invented case, though two had a wrong volume or page number. One real case was cited for the opposite of what it decided. Look up every citation and read the case.
+Courts still find invented citations in filings. [Damien Charlotin's database](https://www.damiencharlotin.com/hallucinations/) listed 2,479 decisions about them on 25 December 2026. In my own small test on US federal law, the lookup covered 309 citations (109 different ones). None of them named an invented case, though two had a wrong volume or page number. One real case was cited for the opposite of what it decided. Look up every citation and read the case.
 
 ## Is it legal to let an AI decide a case?
 
