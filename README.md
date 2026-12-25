@@ -2,7 +2,7 @@
 
 Should AI replace judges? This repository has an article that says no, for general-purpose chat models such as ChatGPT, Gemini, Grok and Claude, together with the experiments behind it. It has the data, the code, the analysis plan and a list of every source with the passage I relied on.
 
-**Read it:** [web page](https://canarslandev.github.io/llms-should-not-judge/article.html) | [PDF](https://canarslandev.github.io/llms-should-not-judge/article.pdf) | [Markdown](paper/article.md) | [questions and answers](https://canarslandev.github.io/llms-should-not-judge/faq.html)
+**Read it:** [web page](https://canarslan.me/llms-should-not-judge/article.html) | [PDF](https://canarslan.me/llms-should-not-judge/article.pdf) | [Markdown](paper/article.md) | [questions and answers](https://canarslan.me/llms-should-not-judge/faq.html)
 
 The claim is about the power to decide a legal matter about a person. Summaries, case-law searches that somebody reads, and plain-language explanations are fine by me, with conditions.
 
@@ -30,7 +30,7 @@ My hunch was that chat models become biased partly because they try to accommoda
 
 ## Limits
 
-One vendor, three models, one day. The cases are short, invented and in English, and I picked ones that were open to argument. No judges took part, so nothing here compares models with people. The intervals for civil awards are wide. Anything the article says about ChatGPT, Gemini or Grok comes from published studies of those systems. The [limitations section](https://canarslandev.github.io/llms-should-not-judge/article.html#limitations) has the rest.
+One vendor, three models, one day. The cases are short, invented and in English, and I picked ones that were open to argument. No judges took part, so nothing here compares models with people. The intervals for civil awards are wide. Anything the article says about ChatGPT, Gemini or Grok comes from published studies of those systems. The [limitations section](https://canarslan.me/llms-should-not-judge/article.html#limitations) has the rest.
 
 ## Run it yourself
 
@@ -54,7 +54,7 @@ make results
 
 **Should AI replace judges?** I don't think a chat model should decide anybody's case. Somebody has to answer for the decision, and a model can't.
 
-**Aren't human judges biased too?** Yes, and the article gives that evidence [a section of its own](https://canarslandev.github.io/llms-should-not-judge/article.html#the-case-for-ai-judges), with the studies in which models did better than judges.
+**Aren't human judges biased too?** Yes, and the article gives that evidence [a section of its own](https://canarslan.me/llms-should-not-judge/article.html#the-case-for-ai-judges), with the studies in which models did better than judges.
 
 **Does ChatGPT give the same legal answer every time?** Not always. [Blair-Stanek and Van Durme](https://doi.org/10.1145/3769126.3769245) put 500 hard legal questions to GPT-4o 20 times each, and on 43% of them it named a different winner at least once.
 
@@ -62,11 +62,11 @@ make results
 
 **Is it legal to let AI decide a case?** That depends on the country. The EU's AI Act treats tools that help judges as high-risk and doesn't ban them. Colombia's Constitutional Court has held that a judge must be human.
 
-There are more on the [questions page](https://canarslandev.github.io/llms-should-not-judge/faq.html).
+There are more on the [questions page](https://canarslan.me/llms-should-not-judge/faq.html).
 
 ## Cite
 
-> Arslan, Can. 2026. "LLMs should not judge: why AI chat models should not decide legal cases." Version 1.0.0. https://canarslandev.github.io/llms-should-not-judge/
+> Arslan, Can. 2026. "LLMs should not judge: why AI chat models should not decide legal cases." Version 1.0.0. https://canarslan.me/llms-should-not-judge/
 
 GitHub's "Cite this repository" button gives BibTeX from [CITATION.cff](CITATION.cff).
 

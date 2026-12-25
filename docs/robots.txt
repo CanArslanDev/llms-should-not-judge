@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://canarslandev.github.io/llms-should-not-judge/sitemap.xml
+Sitemap: https://canarslan.me/llms-should-not-judge/sitemap.xml

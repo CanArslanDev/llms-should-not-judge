@@ -39,4 +39,4 @@ Text, cases, data and figures: [CC BY 4.0](https://creativecommons.org/licenses/
 
 ## How to cite
 
-Arslan, Can. 2026. "LLMs should not judge: why AI chat models should not decide legal cases." Version 1.0.0. <https://canarslandev.github.io/llms-should-not-judge/>
+Arslan, Can. 2026. "LLMs should not judge: why AI chat models should not decide legal cases." Version 1.0.0. <https://canarslan.me/llms-should-not-judge/>

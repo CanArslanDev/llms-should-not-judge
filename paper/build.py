@@ -19,7 +19,7 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAPER, SITE, DOCS = ROOT / "paper", ROOT / "site", ROOT / "docs"
-BASE = "https://canarslandev.github.io/llms-should-not-judge"
+BASE = "https://canarslan.me/llms-should-not-judge"
 REPO = "https://github.com/CanArslanDev/llms-should-not-judge"
 BIB = str(PAPER / "references.bib")
 PAGES = [("index", "Overview", ""), ("article", "Article", "article.html"), ("faq", "Questions", "faq.html"), ("data", "Data and code", "data.html")]
