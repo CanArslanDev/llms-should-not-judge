@@ -1,0 +1,23 @@
+name: Counterargument
+description: You think the article is wrong about something
+title: "Counterargument: "
+labels: ["counterargument"]
+body:
+  - type: textarea
+    id: claim
+    attributes:
+      label: The claim you dispute
+      description: Quote it or name the section.
+    validations:
+      required: true
+  - type: textarea
+    id: argument
+    attributes:
+      label: Your argument
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links or DOIs, if there are any.

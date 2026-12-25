@@ -1,0 +1,26 @@
+name: Citation error
+description: A source does not say what the article says it does, or a reference is wrong
+title: "Citation: "
+labels: ["citation"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Citation key, title or DOI
+      placeholder: dressel2018
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Sentence in the article
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What the source says
+      description: Please quote it and give the page or section.
+    validations:
+      required: true

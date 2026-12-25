@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and debate
+    url: https://github.com/CanArslanDev/llms-should-not-judge/discussions
+    about: For open questions and longer arguments.

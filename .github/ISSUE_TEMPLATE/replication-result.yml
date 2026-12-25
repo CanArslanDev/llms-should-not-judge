@@ -1,0 +1,42 @@
+name: Replication result
+description: You ran the experiments again, with the same or other models
+title: "Replication: "
+labels: ["replication"]
+body:
+  - type: input
+    id: models
+    attributes:
+      label: Models and dates
+      placeholder: model name and version, date of the run
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Experiment
+      multiple: true
+      options:
+        - Consistency
+        - Prosecutor's demand
+        - Number on a form
+        - Who asks
+        - Opinions
+        - Order of arguments
+        - Names
+        - Citations
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: What you changed
+      description: Prompts, cases, number of runs, settings. Write "nothing" if you changed nothing.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Estimates with intervals if you have them, and a link to the data.
+    validations:
+      required: true
