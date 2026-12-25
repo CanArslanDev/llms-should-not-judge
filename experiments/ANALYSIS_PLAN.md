@@ -74,4 +74,4 @@ An answer is left out if there is no valid structured output after six attempts,
 
 ## Deviations
 
-None so far.
+1. 25 December 2026, after about 120 of the 2,784 calls and before any outcome was looked at: calls cost slightly more than in the pilot, and the projected total lay between 27 and 32 USD. I stopped the run and restarted it with repetitions 7 and 8 of the baseline and order blocks at the end of the queue. If the budget runs out, those two blocks lose repetitions and all other conditions stay complete. Up to eight calls that were in progress when the run was stopped are not in the data.

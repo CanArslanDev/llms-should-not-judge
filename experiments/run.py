@@ -104,6 +104,9 @@ def main():
 
     calls = design.pilot_calls() if args.stage == "pilot" else design.main_calls()
     random.Random(20261225).shuffle(calls)
+    # Repetitions 7 and 8 exist only in the baseline and order blocks. They go last, so
+    # that reaching the budget shortens those blocks and leaves the others complete.
+    calls.sort(key=lambda c: c["rep"] >= 7)
     out = DATA / f"{args.stage}.jsonl"
     DATA.mkdir(exist_ok=True)
     done = {json.loads(line)["key"] for line in out.read_text().splitlines()} if out.exists() else set()
