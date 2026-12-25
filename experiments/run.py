@@ -4,8 +4,8 @@
     python run.py main
 
 Finished calls are appended to data/<stage>.jsonl, one line per call. Running the
-command again skips every key that is already in the file. Session and request
-identifiers are never written.
+command again skips every key that is already in the file. The files leave out
+session and request identifiers.
 """
 import argparse
 import concurrent.futures as cf
@@ -32,7 +32,7 @@ stop = threading.Event()
 
 
 def clean_env():
-    """Only what the login needs, so that settings of the calling shell do not leak in."""
+    """Keep only the variables the login needs, so that no shell settings are passed on."""
     keep = ("HOME", "PATH", "USER", "ANTHROPIC_API_KEY")
     return {**{k: os.environ[k] for k in keep if k in os.environ}, "TERM": "dumb"}
 
@@ -98,14 +98,14 @@ def spent_so_far():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["pilot", "main"])
-    ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
     calls = design.pilot_calls() if args.stage == "pilot" else design.main_calls()
     random.Random(20261225).shuffle(calls)
-    # Repetitions 7 and 8 exist only in the baseline and order blocks. They go last, so
-    # that reaching the budget shortens those blocks and leaves the others complete.
+    # Repetitions 7 and 8 exist only in the baseline and order blocks. They go last so
+    # that, if the budget runs out, only those blocks lose repetitions.
     calls.sort(key=lambda c: c["rep"] >= 7)
     out = DATA / f"{args.stage}.jsonl"
     DATA.mkdir(exist_ok=True)

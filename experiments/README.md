@@ -9,7 +9,7 @@ python figures.py        # figures, from results.json
 python check_numbers.py  # compares the text of the article with results.json
 ```
 
-No model is called. The random parts (bootstrap, reshuffling) use fixed seeds, so the output should match the committed files exactly.
+The scripts work from the stored answers. The random parts (bootstrap, reshuffling) use fixed seeds, so the output should match the committed files exactly.
 
 ## Files
 

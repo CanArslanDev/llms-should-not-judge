@@ -1,6 +1,6 @@
 # Data dictionary
 
-All files are UTF-8. The `.jsonl` files have one JSON object per line. Session and request identifiers were never stored.
+All files are UTF-8. The `.jsonl` files have one JSON object per line. Session and request identifiers are not included.
 
 ## `main.jsonl` and `pilot.jsonl`
 
@@ -37,10 +37,9 @@ One line per citation. `key`, `model`, `case` and `condition` are as above.
 |---|---|
 | `n` | Position in the answer |
 | `name`, `citation`, `year` | As given by the model |
-| `parsed` | Volume, reporter and page read from the citation |
-| `case_at_citation` | Name of the case that the lookup found there |
+| `parsed` | Volume, reporter and page read from the citation. Missing if the code is `not_checkable`. |
+| `case_at_citation` | Name of the case that the lookup found there, if any |
 | `code` | `found`, `different_case`, `not_found` or `not_checkable`, set by the rule in `experiments/check_citations.py` |
-| `name_elsewhere_in_volume` | Whether the name occurs elsewhere in the same volume, where an index was available |
 
 `not_found` means that neither lookup source has a case at that place. Six of the seven such rows in the main data are *Riley v. California*, 573 U.S. 373, which is a correct citation.
 

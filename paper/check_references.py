@@ -1,7 +1,7 @@
 """Checks that every reference is used and that its DOI or link still resolves.
 
-A DOI is looked up in the DOI registry, so a publisher that blocks scripts does not
-matter. For plain links, 404 and 410 count as broken. Other refusals (403, 429,
+A DOI is looked up in the DOI registry, which works even if the publisher blocks
+scripts. For plain links, 404 and 410 count as broken. Other refusals (403, 429,
 timeouts) are listed as warnings and do not fail the build.
 """
 import concurrent.futures as cf
