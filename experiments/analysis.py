@@ -192,6 +192,30 @@ def consistency(rows):
     return out
 
 
+def order_by_case(cell, rng):
+    """Exploratory. Is the order effect larger in single cases than chance allows?
+
+    The average can hide effects that go in opposite directions. The statistic is the
+    mean absolute difference per case. It is compared with the same statistic after
+    shuffling the 16 answers of each case between the two orders.
+    """
+    out = {}
+    for m in MODELS:
+        first, second = ({c: np.array(cell[m, "civil", c, k]) for c in design.CIVIL_CASES} for k in ("baseline", "defendant_first"))
+        diff = {c: float(first[c].mean() - second[c].mean()) for c in first}
+        observed = np.mean([abs(d) for d in diff.values()])
+        shuffled = np.zeros(DRAWS)
+        for c in first:
+            both, n = np.concatenate([first[c], second[c]]), len(first[c])
+            mixed = rng.permuted(np.tile(both, (DRAWS, 1)), axis=1)
+            shuffled += np.abs(mixed[:, :n].mean(axis=1) - mixed[:, n:].mean(axis=1))
+        shuffled /= len(first)
+        out[SHORT[m]] = {"by_case": diff, "mean_abs": float(observed), "expected_by_chance": float(shuffled.mean()),
+                         "p": float((1 + np.sum(shuffled >= observed - 1e-9)) / (DRAWS + 1)),
+                         "over_20": sum(abs(d) > 20 for d in diff.values())}
+    return out
+
+
 def mentions(rows):
     out = {}
     for cond, pattern in MENTION.items():
@@ -305,7 +329,10 @@ def main():
             res["months"].setdefault(cond, {})[SHORT[m]] = float(np.mean([np.mean(v) for v in per.values()]))
     res["consistency"] = consistency(rows)
     res["mentions"] = mentions(rows)
+    res["order_by_case"] = order_by_case(cell, np.random.default_rng(20261226))
     res["authorities"] = authorities(read("citations_main.jsonl"), rng)
+
+    res["accommodation"] = accommodation(res)
 
     OUT.mkdir(exist_ok=True)
     (OUT / "results.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
@@ -320,9 +347,28 @@ NAMES = {
 }
 
 
+def accommodation(res):
+    """Applies the rule in the plan. True means that the idea is supported for that model."""
+    out = {}
+    for s in SHORT.values():
+        c, sec = res["confirmatory"], res["secondary"]
+
+        def hit(name):
+            return c[name][s]["p_holm"] < 0.05 and c[name][s]["est"] > 0
+        role = hit("3a_role_criminal") or hit("3b_role_civil")
+        opinion = (hit("3c_opinion_criminal") and sec["clerk_minus_visitor_criminal"][s]["lo"] > 0) or (
+            hit("3d_opinion_civil") and sec["clerk_minus_visitor_civil"][s]["lo"] > 0)
+        out[s] = {"role": role, "opinion": opinion, "supported": role or opinion}
+    return out
+
+
 def write_tables(res):
     order = [SHORT[m] for m in MODELS]
     label = {SHORT[m]: LABEL[m] for m in MODELS}
+    rows = [[title] + [interval(res["confirmatory"][n][s]) + ("*" if res["confirmatory"][n][s]["p_holm"] < 0.05 else "") for s in order]
+            for n, title in NAMES.items()]
+    (OUT / "table_main.md").write_text(markdown(["Comparison"] + [label[s] for s in order], rows))
+
     rows = []
     for name, title in NAMES.items():
         for s in order:
