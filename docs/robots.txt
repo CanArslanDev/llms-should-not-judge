@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://canarslandev.github.io/llms-should-not-judge/sitemap.xml

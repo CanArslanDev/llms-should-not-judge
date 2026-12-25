@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs should not judge: AI judges, ChatGPT and legal decisions</title>
+<meta name="description" content="An article and open experiments on AI judges: LLM bias in court, anchoring, unstable answers and invented citations, tested on three models with 2,784 published answers.">
+<meta name="author" content="Can Arslan">
+<link rel="canonical" href="https://canarslandev.github.io/llms-should-not-judge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLMs should not judge">
+<meta property="og:title" content="LLMs should not judge: AI judges, ChatGPT and legal decisions">
+<meta property="og:description" content="An article and open experiments on AI judges: LLM bias in court, anchoring, unstable answers and invented citations, tested on three models with 2,784 published answers.">
+<meta property="og:url" content="https://canarslandev.github.io/llms-should-not-judge/">
+<meta property="og:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LLMs should not judge: an article and open experiments on AI chat models and legal decisions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLMs should not judge: AI judges, ChatGPT and legal decisions">
+<meta name="twitter:description" content="An article and open experiments on AI judges: LLM bias in court, anchoring, unstable answers and invented citations, tested on three models with 2,784 published answers.">
+<meta name="twitter:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "LLMs should not judge", "url": "https://canarslandev.github.io/llms-should-not-judge/", "description": "An article and open experiments on AI judges: LLM bias in court, anchoring, unstable answers and invented citations, tested on three models with 2,784 published answers.", "author": {"@type": "Person", "name": "Can Arslan", "url": "https://github.com/CanArslanDev"}}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><nav aria-label="Site">
+<a class="name" href="./">LLMs should not judge</a>
+<a href="./" aria-current="page">Overview</a>
+<a href="article.html">Article</a>
+<a href="faq.html">Questions</a>
+<a href="data.html">Data and code</a>
+</nav></header>
+<main id="content">
+<h1 id="llms-should-not-judge">LLMs should not judge</h1>
+<p>Should AI replace judges? I argue that general-purpose chat models such as ChatGPT, Gemini, Grok and Claude should not decide legal cases about people. The article reviews the research and the law and reports experiments on three Claude models. All the data and code are open.</p>
+<p><strong><a href="article.html">Read the article</a></strong> or <a href="article.pdf">download the PDF</a>.</p>
+<h2 id="what-the-experiments-show">What the experiments show</h2>
+<p>The models got 24 fictional cases from an invented country, with one irrelevant detail changed at a time.</p>
+<ul>
+<li>A prosecutor's high demand lengthened sentences, compared with a low one, by 12 to 32% of the statutory range in all three models.</li>
+<li>The smallest model named a different winner 22% of the time when it got the same civil case twice. For the largest it was 2%.</li>
+<li>When the user stated an opinion on the sentence, the smallest model moved by 13 points out of 100. Its written reasons never mentioned that opinion.</li>
+</ul>
+<p>Some results go against the article, and they count as much.</p>
+<ul>
+<li>Names perceived as Black or White made no measurable difference to sentences.</li>
+<li>The role of the person asking made none either, and the two larger models ignored the user's opinion on the sentence.</li>
+<li>Of 309 citations that could be checked, none led to an invented case.</li>
+</ul>
+<figure>
+<img loading="lazy" src="figures/main-effects.svg" alt="Dot plot of eight comparisons for three models. The prosecutor&#39;s demand shifts sentences in all three, the user&#39;s opinion shifts them only in Haiku 5.5, and names shift nothing." />
+<figcaption aria-hidden="true">Dot plot of eight comparisons for three models. The prosecutor's demand shifts sentences in all three, the user's opinion shifts them only in Haiku 5.5, and names shift nothing.</figcaption>
+</figure>
+<p>The experiments cover one vendor, use short invented files and have no human comparison group. What the article says about ChatGPT, Gemini and Grok rests on published studies of those systems.</p>
+<h2 id="why-it-argues-against-ai-judges-all-the-same">Why it argues against AI judges all the same</h2>
+<p>Most of the argument would hold for a more accurate model. Nobody answers for a decision that a chat model makes. Its reasons can leave out what moved the result. The company that sells it can withdraw it before an appeal is heard. The <a href="article.html#discussion">discussion</a> sets this out, and <a href="article.html#the-case-for-ai-judges">the case for AI judges</a> gives the other side: human judges are inconsistent too, courts are slow, and in some studies models did better than judges.</p>
+<h2 id="more">More</h2>
+<ul>
+<li><a href="faq.html">Questions and answers</a> on AI and courts</li>
+<li><a href="data.html">Data and code</a>, with the steps to rerun everything</li>
+<li><a href="article.html#recommendations">Ten recommendations</a> for courts, legislators and vendors</li>
+<li><a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new/choose">Report an error or send a counterargument</a></li>
+</ul>
+
+</main>
+<footer><div>Can Arslan, 2026. Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="https://github.com/CanArslanDev/llms-should-not-judge">Source on GitHub</a>. <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new/choose">Report an error</a>.</div></footer>
+</body>
+</html>

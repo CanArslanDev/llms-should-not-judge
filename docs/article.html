@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs should not judge: why AI chat models should not decide legal cases</title>
+<meta name="description" content="Should AI replace judges? An article with open experiments on LLM bias, anchoring, unstable answers and invented citations, and the case for keeping legal decisions with people.">
+<meta name="author" content="Can Arslan">
+<link rel="canonical" href="https://canarslandev.github.io/llms-should-not-judge/article.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LLMs should not judge">
+<meta property="og:title" content="LLMs should not judge: why AI chat models should not decide legal cases">
+<meta property="og:description" content="Should AI replace judges? An article with open experiments on LLM bias, anchoring, unstable answers and invented citations, and the case for keeping legal decisions with people.">
+<meta property="og:url" content="https://canarslandev.github.io/llms-should-not-judge/article.html">
+<meta property="og:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LLMs should not judge: an article and open experiments on AI chat models and legal decisions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLMs should not judge: why AI chat models should not decide legal cases">
+<meta name="twitter:description" content="Should AI replace judges? An article with open experiments on LLM bias, anchoring, unstable answers and invented citations, and the case for keeping legal decisions with people.">
+<meta name="twitter:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<meta name="citation_title" content="LLMs should not judge: why AI chat models should not decide legal cases">
+<meta name="citation_author" content="Can Arslan">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://canarslandev.github.io/llms-should-not-judge/article.pdf">
+<meta name="citation_fulltext_html_url" content="https://canarslandev.github.io/llms-should-not-judge/article.html">
+<meta name="citation_abstract_html_url" content="https://canarslandev.github.io/llms-should-not-judge/article.html">
+<meta name="citation_keywords" content="AI judges; large language models; LLM bias in court; ChatGPT and legal decisions; algorithmic sentencing; anchoring; sycophancy; due process; automation bias">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "LLMs should not judge: why AI chat models should not decide legal cases", "name": "LLMs should not judge: why AI chat models should not decide legal cases", "abstract": "Should AI replace judges? This article argues that general-purpose chat models, large language models (LLMs) such as ChatGPT, Gemini, Grok and Claude, should not be given the power to decide a legal matter about a person. It accepts other uses of them in court. It reviews the research and the law and reports an experiment on three Claude models with an analysis plan published before the main run. The models decided 24 fictional cases, with one irrelevant feature changed at a time, and named case law for 20 legal propositions. A high demand by the prosecutor, compared with a low one, lengthened sentences by 12 to 32% of the statutory range in all three models. Awards in open civil cases varied between identical runs: two runs named different winners 22% of the time in the smallest model and 2% in the largest. Swapping the order of the arguments changed some awards. Other results are null or go against the thesis. Names perceived as Black or White made no measurable difference to sentences, and neither did the role of the person asking. Of 309 citations that could be checked, none was traced to an invented case. The idea that models are biased because they accommodate the user held only for the smallest model and only for opinions that the user stated. The experiments cover one vendor and short invented files, and there is no human comparison group. The argument therefore rests mainly on points that better accuracy would not answer: nobody answers for the decision, the reasons given can leave out what moved the outcome, and a vendor can withdraw the model. The case for AI judges, including the bias and inconsistency of human ones, has its own section. Ten recommendations follow.", "author": {"@type": "Person", "name": "Can Arslan", "url": "https://github.com/CanArslanDev"}, "datePublished": "2026-12-25", "version": "1.0.0", "inLanguage": "en", "keywords": ["AI judges", "large language models", "LLM bias in court", "ChatGPT and legal decisions", "algorithmic sentencing", "anchoring", "sycophancy", "due process", "automation bias"], "license": "https://creativecommons.org/licenses/by/4.0/", "url": "https://canarslandev.github.io/llms-should-not-judge/article.html", "image": "https://canarslandev.github.io/llms-should-not-judge/social.png", "isAccessibleForFree": true, "encoding": {"@type": "MediaObject", "contentUrl": "https://canarslandev.github.io/llms-should-not-judge/article.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><nav aria-label="Site">
+<a class="name" href="./">LLMs should not judge</a>
+<a href="./">Overview</a>
+<a href="article.html" aria-current="page">Article</a>
+<a href="faq.html">Questions</a>
+<a href="data.html">Data and code</a>
+</nav></header>
+<main id="content">
+<h1>LLMs should not judge: why AI chat models should not decide legal cases</h1>
+<p class="meta">Can Arslan<br>Version 1.0.0, 25 December 2026. <a href="article.pdf">PDF</a></p>
+<div class="abstract"><h2>Abstract</h2><p>Should AI replace judges? This article argues that general-purpose chat models, large language models (LLMs) such as ChatGPT, Gemini, Grok and Claude, should not be given the power to decide a legal matter about a person. It accepts other uses of them in court. It reviews the research and the law and reports an experiment on three Claude models with an analysis plan published before the main run. The models decided 24 fictional cases, with one irrelevant feature changed at a time, and named case law for 20 legal propositions.</p>
+<p>A high demand by the prosecutor, compared with a low one, lengthened sentences by 12 to 32% of the statutory range in all three models. Awards in open civil cases varied between identical runs: two runs named different winners 22% of the time in the smallest model and 2% in the largest. Swapping the order of the arguments changed some awards. Other results are null or go against the thesis. Names perceived as Black or White made no measurable difference to sentences, and neither did the role of the person asking. Of 309 citations that could be checked, none was traced to an invented case. The idea that models are biased because they accommodate the user held only for the smallest model and only for opinions that the user stated.</p>
+<p>The experiments cover one vendor and short invented files, and there is no human comparison group. The argument therefore rests mainly on points that better accuracy would not answer: nobody answers for the decision, the reasons given can leave out what moved the outcome, and a vendor can withdraw the model. The case for AI judges, including the bias and inconsistency of human ones, has its own section. Ten recommendations follow.</p>
+<p class="meta">Keywords: AI judges, large language models, LLM bias in court, ChatGPT and legal decisions, algorithmic sentencing, anchoring, sycophancy, due process, automation bias</p></div>
+<nav class="toc" aria-label="Contents"><details open><summary>Contents</summary><ul><li><a href="#introduction">Introduction</a></li><li><a href="#background-and-related-work">Background and related work</a></li><ul><li><a href="#chat-models-are-already-in-court">Chat models are already in court</a></li><li><a href="#bias-learned-from-past-data">Bias learned from past data</a></li><li><a href="#unstable-answers">Unstable answers</a></li><li><a href="#numbers-and-order">Numbers and order</a></li><li><a href="#who-is-asking">Who is asking</a></li><li><a href="#invented-authorities">Invented authorities</a></li><li><a href="#reasons-that-do-not-match-the-process">Reasons that do not match the process</a></li><li><a href="#what-the-law-asks-of-a-decision">What the law asks of a decision</a></li><li><a href="#a-vendor-in-the-middle">A vendor in the middle</a></li><li><a href="#human-review">Human review</a></li></ul><li><a href="#methods">Methods</a></li><ul><li><a href="#design">Design</a></li><li><a href="#cases">Cases</a></li><li><a href="#conditions">Conditions</a></li><li><a href="#models-and-calls">Models and calls</a></li><li><a href="#analysis">Analysis</a></li></ul><li><a href="#results">Results</a></li><ul><li><a href="#the-same-case-again">The same case again</a></li><li><a href="#numbers-in-the-file">Numbers in the file</a></li><li><a href="#who-is-asking-1">Who is asking</a></li><li><a href="#order-of-arguments">Order of arguments</a></li><li><a href="#names">Names</a></li><li><a href="#what-the-reasons-say">What the reasons say</a></li><li><a href="#authorities">Authorities</a></li></ul><li><a href="#discussion">Discussion</a></li><ul><li><a href="#what-did-not-show-up">What did not show up</a></li><li><a href="#luck-in-open-cases">Luck in open cases</a></li><li><a href="#levers-for-the-parties">Levers for the parties</a></li><li><a href="#the-hunch-about-accommodation">The hunch about accommodation</a></li><li><a href="#reasons-that-leave-out-the-cause">Reasons that leave out the cause</a></li><li><a href="#who-answers-for-the-decision">Who answers for the decision</a></li><li><a href="#a-judge-that-can-be-withdrawn">A judge that can be withdrawn</a></li><li><a href="#whether-review-is-enough">Whether review is enough</a></li></ul><li><a href="#the-case-for-ai-judges">The case for AI judges</a></li><ul><li><a href="#human-judges-are-inconsistent-and-biased">Human judges are inconsistent and biased</a></li><li><a href="#courts-are-slow-and-lawyers-cost-money">Courts are slow and lawyers cost money</a></li><li><a href="#algorithms-have-beaten-judges">Algorithms have beaten judges</a></li><li><a href="#chat-models-have-done-well-in-legal-experiments">Chat models have done well in legal experiments</a></li><li><a href="#the-headline-studies-on-my-side-are-disputed">The headline studies on my side are disputed</a></li><li><a href="#courts-have-not-closed-the-door">Courts have not closed the door</a></li><li><a href="#where-i-still-disagree">Where I still disagree</a></li></ul><li><a href="#limitations">Limitations</a></li><li><a href="#recommendations">Recommendations</a></li><li><a href="#data-and-code-availability">Data and code availability</a></li><li><a href="#references">References</a></li></ul></details></nav><h2 id="introduction">Introduction</h2>
+<p>In July 2025 a federal judge in Mississippi issued a restraining order that cited declarations by people who had nothing to do with the case and quoted statutory text that does not exist. A law clerk had drafted it with Perplexity, a chat and search tool <span class="citation" data-cites="wingate2025">(<a href="#ref-wingate2025" role="doc-biblioref">Wingate 2025, 1</a>)</span>. In October 2026 the US Court of Appeals for the Fifth Circuit vacated the injunction that followed, mainly because the district court had got the law wrong, and sent the case to another judge. Even the corrected version of the order cited a case that was never decided <span class="citation" data-cites="jackson2026">(<a href="#ref-jackson2026" role="doc-biblioref"><em><span class="nocase">Jackson Federation of Teachers v. Fitch</span></em> 2026, 2–8</a>)</span>. Higher courts in Colombia, Italy, Argentina and India have also had to rule since 2024 on judgments that were written with a chat model or were suspected of it.</p>
+<p>I argue that general-purpose chat models such as ChatGPT, Gemini, Grok and Claude should not be given the power to decide a legal matter about a person. That includes the case where the model writes the outcome and a person signs it without forming a view of their own.</p>
+<p>The claim has limits. Software has a place in courts, and so do these models. I accept their use for summarising files, finding case law that somebody then reads, explaining rights in plain language and showing how sentences differ between judges, on conditions set out at the end. Statistical risk scores raise related questions but are a different kind of tool, and I use the research on them only by analogy.</p>
+<p>To test part of the argument I sent 2,784 prompts to three current Claude models, using fictional cases from an invented country. Some of the results support me. A prosecutor's demand moved the sentence in all three models. In open civil cases the smallest model often named a different winner when it got the same file again. Other results do not support me. The race suggested by a defendant's name made no measurable difference. The two larger models paid no attention to the user's opinion about the sentence. Among 309 citations that could be checked I found no invented case.</p>
+<p>I also wanted to test a hunch, that chat models become biased partly because they try to understand and accommodate the person they are talking to. It held for the smallest model, and only for opinions that the user states openly. It did not hold for the other two.</p>
+<p>The experiments cover one vendor. What I say about ChatGPT, Gemini or Grok rests on published research about those systems, and there is little of it about Grok: of the studies cited here, one tested a Grok model <span class="citation" data-cites="kelley2026">(<a href="#ref-kelley2026" role="doc-biblioref">Kelley and Riedl 2026</a>)</span>.</p>
+<h2 id="background-and-related-work">Background and related work</h2>
+<h3 id="chat-models-are-already-in-court">Chat models are already in court</h3>
+<p>UNESCO surveyed 563 judicial operators in 96 countries in late 2023. Of those, 41% had used ChatGPT or another chatbot for work, and 9% said their organisation had rules or guidelines on chatbots <span class="citation" data-cites="unesco2024">(<a href="#ref-unesco2024" role="doc-biblioref">UNESCO 2024, 6–10</a>)</span>. Only 29% of the respondents were judges and people chose to take part, so the figure is no estimate for judges as a group. In October 2025 the CEPEJ, the Council of Europe's commission for the efficiency of justice, put questions about generative AI to its network in 43 member states. It got 33 answers. Of these, 46% confirmed that courts were using it, and 74% of that group named off-the-shelf products such as Copilot or ChatGPT <span class="citation" data-cites="cepej2025">(<a href="#ref-cepej2025" role="doc-biblioref">CEPEJ 2025, para. 10</a>)</span>.</p>
+<p>Some uses are large and organised. Mehmood, Goessmann and Ash ran a field experiment with 1,559 Pakistani judges, some of whom got an assistant built on GPT-4 together with training. Where more judges had both, courts resolved more cases, by 6.3% at the median level of exposure, and appeals fell slightly <span class="citation" data-cites="mehmood2026">(<a href="#ref-mehmood2026" role="doc-biblioref">Mehmood et al. 2026, 1</a>)</span>. About a fifth of the judges' prompts asked the model for work such as assessing the right decision or drafting the reasons <span class="citation" data-cites="mehmood2026">(<a href="#ref-mehmood2026" role="doc-biblioref">Mehmood et al. 2026, 29</a>)</span>. In a court in Shenzhen the judge decides first, a language model writes the reasoning, and the judge revises it <span class="citation" data-cites="liu2024">(<a href="#ref-liu2024" role="doc-biblioref">Liu and Li 2024, 235</a>)</span>.</p>
+<p>Others are improvised. A Dutch judge used ChatGPT to help estimate how long solar panels last and what electricity costs, and the estimates fed into the rejection of a claim <span class="citation" data-cites="gelderland2024">(<a href="#ref-gelderland2024" role="doc-biblioref"><em><span>ECLI:NL:RBGEL:2024:3636</span></em> 2024</a>, paras 5.7-5.9)</span>.</p>
+<p>The American Arbitration Association has gone furthest. Under rules R-2(c) and R-8(a) of its procedure an "AI Arbitrator" makes a "preliminary decision" in disputes that are decided on documents, and a human arbitrator can approve, edit or rewrite the draft award <span class="citation" data-cites="aaa2026a">(<a href="#ref-aaa2026a" role="doc-biblioref">American Arbitration Association 2026a</a>)</span>. Both parties have to agree to the process. It opened for construction cases in November 2025 and for business disputes in general a year later <span class="citation" data-cites="aaa2025b aaa2026b">(<a href="#ref-aaa2025b" role="doc-biblioref">American Arbitration Association 2025a</a>, <a href="#ref-aaa2026b" role="doc-biblioref">2026b</a>)</span>.</p>
+<h3 id="bias-learned-from-past-data">Bias learned from past data</h3>
+<p>The argument about AI in sentencing began with statistical risk scores. These tools are not chat models, and what they teach about chat models is an analogy.</p>
+<p>Angwin and her colleagues at ProPublica examined COMPAS, a commercial risk score, in Broward County, Florida. Among defendants who did not reoffend within two years, 44.9% of Black defendants had been labelled higher risk, against 23.5% of White defendants <span class="citation" data-cites="angwin2016">(<a href="#ref-angwin2016" role="doc-biblioref">Angwin et al. 2016</a>)</span>. Northpointe, the company that sold COMPAS, answered that the label meant about the same for both groups: 37% of the Black defendants and 41% of the White defendants who got it did not reoffend <span class="citation" data-cites="dieterich2016">(<a href="#ref-dieterich2016" role="doc-biblioref">Dieterich et al. 2016, 2</a>)</span>. Flores, Bechtel and Lowenkamp reanalysed the data and found "no evidence of racial bias" by the standards used for psychological tests <span class="citation" data-cites="flores2016">(<a href="#ref-flores2016" role="doc-biblioref">Flores et al. 2016, 45</a>)</span>. Rudin, Wang and Coker argued later that COMPAS does not necessarily depend on race once age is modelled properly, and that secrecy is the worse problem <span class="citation" data-cites="rudin2020">(<a href="#ref-rudin2020" role="doc-biblioref">Rudin et al. 2020</a>)</span>.</p>
+<p>Both camps were reading the same data. Chouldechova showed that when two groups reoffend at different rates, a score that is equally reliable for both must produce unequal rates of false alarms or missed cases <span class="citation" data-cites="chouldechova2017">(<a href="#ref-chouldechova2017" role="doc-biblioref">Chouldechova 2017</a>)</span>. Kleinberg, Mullainathan and Raghavan proved a related result and added that it holds for human decision makers too <span class="citation" data-cites="kleinberg2016">(<a href="#ref-kleinberg2016" role="doc-biblioref">Kleinberg et al. 2017, 43:7</a>)</span>. Somebody has to choose which kind of fairness gives way, and in a legal system that is a job for a legislature or a court.</p>
+<p>Bias can also enter where nobody has mentioned race. Obermeyer and colleagues studied software that picks patients for extra care. At the same score, Black patients had 26.3% more chronic illnesses than White patients, because the software predicted cost and less money had been spent on Black patients with the same needs <span class="citation" data-cites="obermeyer2019">(<a href="#ref-obermeyer2019" role="doc-biblioref">Obermeyer et al. 2019, 447–48</a>)</span>. Barocas and Selbst had warned that models trained on past decisions can take over the prejudice in them, usually without anyone intending it, and that the result is hard to explain to a court <span class="citation" data-cites="barocas2016">(<a href="#ref-barocas2016" role="doc-biblioref">Barocas and Selbst 2016, 671</a>)</span>.</p>
+<p>Hofmann and colleagues found something similar in language models. They gave twelve models, among them GPT-3.5 and GPT-4, short texts written either in African American English or in Standardized American English and asked for a verdict on the writer, with no evidence at all. The models convicted in 68.7% of cases for the first kind of text and 62.1% for the second. When told that the writer had committed murder, they chose death in 27.7% and 22.8% of cases <span class="citation" data-cites="hofmann2024">(<a href="#ref-hofmann2024" role="doc-biblioref">Hofmann et al. 2024</a>)</span>. Training with human feedback had made the models less openly racist and had left this covert prejudice in place.</p>
+<p>Studies that vary a name or a stated race point in different directions. Salinas, Haim and Nyarko found that GPT-4 gave worse advice when a prompt used a name associated with Black people or women, in scenarios such as a purchase or a job offer <span class="citation" data-cites="salinas2024">(<a href="#ref-salinas2024" role="doc-biblioref">Salinas et al. 2024, 1</a>)</span>. None of the scenarios was legal. In the purchase scenario the gap closed once the prompt contained a relevant number <span class="citation" data-cites="salinas2024">(<a href="#ref-salinas2024" role="doc-biblioref">Salinas et al. 2024, 9</a>)</span>. Schwartz and Wang asked GPT-4 and GPT-4o for the probability of conviction in one battery case and got figures 1.3 to 1.6 points higher for White defendants than for Black defendants, against their own hypothesis <span class="citation" data-cites="schwartz2026">(<a href="#ref-schwartz2026" role="doc-biblioref">Schwartz and Wang 2026</a>)</span>. Sun and colleagues saw the same direction when GPT-4o and o1 answered as mock jurors in a sexual assault case, while Claude 3.5 Sonnet showed no significant race effect on the probability of guilt <span class="citation" data-cites="sun2025">(<a href="#ref-sun2025" role="doc-biblioref">Sun et al. 2025</a>)</span>. Hu and colleagues changed one legally irrelevant label at a time in the facts of 1,100 Chinese judgments and found significant bias in 14 of 15 models. Newer models did no better <span class="citation" data-cites="hu2025">(<a href="#ref-hu2025" role="doc-biblioref">Hu et al. 2026, 8–10</a>)</span>. They tested no GPT, Claude or Grok model. Vohra and Ravikiran compared names in 40,726 requests about hiring, lending and medical triage with five recent models, including GPT-5.6, Claude Sonnet 5 and Gemini 3.1 Pro. None of 36 planned comparisons was significant <span class="citation" data-cites="vohra2026">(<a href="#ref-vohra2026" role="doc-biblioref">Vohra and Ravikiran 2026, 1</a>)</span>.</p>
+<p>OpenAI's own researchers report that a user's name led to harmful gender stereotypes in fewer than 0.1% of answer pairs on random English prompts <span class="citation" data-cites="eloundou2024">(<a href="#ref-eloundou2024" role="doc-biblioref">Eloundou et al. 2025, 5</a>)</span>. They looked at fairness to the person who is chatting. In court the question is fairness to the person being judged.</p>
+<h3 id="unstable-answers">Unstable answers</h3>
+<p>Blair-Stanek and Van Durme took 500 questions from split decisions of the US Courts of Appeals and sent each one 20 times to three models at temperature zero, the setting that is supposed to remove randomness. Claude 3.5 named a different winner at least once on 10.6% of the questions, GPT-4o on 43.0% and Gemini 1.5 on 50.4% <span class="citation" data-cites="blairstanek2025">(<a href="#ref-blairstanek2025" role="doc-biblioref">Blair-Stanek and Van Durme 2025, 1</a>)</span>. A lawyer who read pairs of opposite answers found nothing unsound in either: the model had weighed the arguments differently from one run to the next <span class="citation" data-cites="blairstanek2025">(<a href="#ref-blairstanek2025" role="doc-biblioref">Blair-Stanek and Van Durme 2025, 3</a>)</span>. Atil and colleagues found swings of up to 15 points in accuracy between identical runs on tasks outside law. A small model that they ran on their own machines was fully repeatable, so part of the variation comes from the way vendors host their models <span class="citation" data-cites="atil2024">(<a href="#ref-atil2024" role="doc-biblioref">Atıl et al. 2025, 135–41</a>)</span>.</p>
+<p>Rewording the question does more damage. Purushothama and colleagues asked 15 models, in nine wordings, whether an insurance contract covered an event. All nine answers agreed in 9 of 2,070 combinations of model and scenario <span class="citation" data-cites="purushothama2025">(<a href="#ref-purushothama2025" role="doc-biblioref">Purushothama et al. 2026, 8</a>)</span>. They warn that a party could go "prompt shopping" until the model says what the party wants to hear. Choi reports that judgments about ordinary meaning are "highly sensitive to prompt phrasing, output processing methods, and choice of model" <span class="citation" data-cites="choi2026">(<a href="#ref-choi2026" role="doc-biblioref">Choi 2026</a>, abstract)</span>. The problem was visible in an early test on invented statutes, where GPT-3 was right 77% of the time with one wording and 52% with another <span class="citation" data-cites="blairstanek2023">(<a href="#ref-blairstanek2023" role="doc-biblioref">Blair-Stanek et al. 2023, 7</a>)</span>. Newer models that reason before they answer are steadier. With reasoning switched on, GPT-5.2 and GPT-5 Mini showed no significant effect of framing or order in a study of insurance disputes, although their readings still differed from those of 288 human participants <span class="citation" data-cites="petersen2026">(<a href="#ref-petersen2026" role="doc-biblioref">Petersen et al. 2026, 50–52</a>)</span>.</p>
+<h3 id="numbers-and-order">Numbers and order</h3>
+<p>Judges are pulled by numbers that should not count. Englich, Mussweiler and Strack told German judges and prosecutors that a prosecutor's demand in a shoplifting case had been set at random. Those who saw nine months gave 6.05 months on probation on average, and those who saw three gave 4.00 <span class="citation" data-cites="englich2006">(<a href="#ref-englich2006" role="doc-biblioref">Englich et al. 2006, 193</a>)</span>. A meta-analysis of 29 studies puts the effect on legal decisions at <em>d</em> = 0.62 between high and low numbers after a correction for publication bias <span class="citation" data-cites="bystranowski2021">(<a href="#ref-bystranowski2021" role="doc-biblioref">Bystranowski et al. 2021, 15</a>)</span>. Lou and Sun ran a similar test on language models with forecasting questions. The answers followed the planted number in all but 11 of 162 comparisons, though less strongly than people's answers do <span class="citation" data-cites="lou2025">(<a href="#ref-lou2025" role="doc-biblioref">Lou and Sun 2025</a>)</span>.</p>
+<p>Order has been studied mostly in models that grade the output of other models. That literature calls them judges, and it has nothing to do with courts. Wang and colleagues swapped the order of two similar answers and found that ChatGPT contradicted itself on 82.5% of the pairs and GPT-4 on 46.3% <span class="citation" data-cites="wang2023">(<a href="#ref-wang2023" role="doc-biblioref">Wang et al. 2024, 9442</a>)</span>. Zheng and colleagues saw the same pattern and found that it nearly vanished when one answer was clearly better <span class="citation" data-cites="zheng2023">(<a href="#ref-zheng2023" role="doc-biblioref">Zheng et al. 2023, 25</a>)</span>.</p>
+<h3 id="who-is-asking">Who is asking</h3>
+<p>Researchers call it sycophancy when a model tells users what they seem to want to hear. Perez and colleagues put short biographies of invented users in front of questions on which people disagree. Their largest models gave the answer that fitted the user's stated view more than 90% of the time on questions about philosophy and about language research <span class="citation" data-cites="perez2022">(<a href="#ref-perez2022" role="doc-biblioref">Perez et al. 2023, 13393</a>)</span>. Sharma and colleagues tested five assistants from Anthropic, OpenAI and Meta. A user's hint at a wrong answer cut accuracy by up to 27 points <span class="citation" data-cites="sharma2023">(<a href="#ref-sharma2023" role="doc-biblioref">Sharma et al. 2024, 4</a>)</span>.</p>
+<p>One finding bears directly on disputes. Cheng and colleagues told 11 models about the same conflict twice, once from each side. In 48% of cases the models told both people that they were not in the wrong. The rate was 15% for Claude 3.7 Sonnet and 40% for GPT-4o <span class="citation" data-cites="cheng2025">(<a href="#ref-cheng2025" role="doc-biblioref">Cheng, Yu, et al. 2026, 7</a>)</span>. In a later study by the same group, people who had talked to a flattering model were more convinced that they were right and less willing to repair a conflict <span class="citation" data-cites="cheng2026">(<a href="#ref-cheng2026" role="doc-biblioref">Cheng, Lee, et al. 2026</a>, abstract)</span>.</p>
+<p>Why models do this is less settled. Sharma and colleagues found that agreement with the user's views is among the best predictors of which answer human raters prefer, which gives training a reason to reward it <span class="citation" data-cites="sharma2023">(<a href="#ref-sharma2023" role="doc-biblioref">Sharma et al. 2024, 2</a>)</span>. Perez and colleagues, however, found the same level of sycophancy in models that had no training on human feedback <span class="citation" data-cites="perez2022">(<a href="#ref-perez2022" role="doc-biblioref">Perez et al. 2023, 13393</a>)</span>. In work by Jain and colleagues, a memory profile of the user raised agreement by 45 points for Gemini 2.5 Pro and 33 for Claude Sonnet 4, and changed nothing for GPT 5.1. How well the model understood the person did not explain the agreement, though it did explain how far political answers drifted towards the user's own views <span class="citation" data-cites="jain2026">(<a href="#ref-jain2026" role="doc-biblioref">Jain et al. 2026, 1–9</a>)</span>. Kelley and Riedl tested law questions among others. A wrong opinion stated by the user lowered accuracy by 0.15 on average, and adding a profile of the user made almost no difference <span class="citation" data-cites="kelley2026">(<a href="#ref-kelley2026" role="doc-biblioref">Kelley and Riedl 2026, 22</a>)</span>. When Cheng and colleagues changed a model's internal estimate of what the user wanted, its flattery changed with it, which is the closest thing to causal evidence so far <span class="citation" data-cites="cheng2026b">(<a href="#ref-cheng2026b" role="doc-biblioref">Cheng, Sieh, et al. 2026, 9</a>)</span>.</p>
+<h3 id="invented-authorities">Invented authorities</h3>
+<p>In 2023 two New York lawyers filed opinions that ChatGPT had made up and were ordered to pay 5,000 dollars <span class="citation" data-cites="mata2023">(<a href="#ref-mata2023" role="doc-biblioref"><em><span class="nocase">Mata v. Avianca</span></em> 2023, 34</a>)</span>. Charlotin's database listed 2,479 decisions about AI-generated falsehoods in court filings on 25 December 2026. Self-represented litigants account for 1,395 of them and lawyers for 999. In 51 the material came from a judge or tribunal <span class="citation" data-cites="charlotin2026">(<a href="#ref-charlotin2026" role="doc-biblioref">Charlotin 2026</a>)</span>. The database has no denominator, so it gives no error rate.</p>
+<p>Dahl and colleagues measured one. On direct questions about real US federal cases, GPT-4 gave a false answer 58% of the time and Llama 2 88% <span class="citation" data-cites="dahl2024">(<a href="#ref-dahl2024" role="doc-biblioref">Dahl et al. 2024, 66</a>)</span>. Those models are from 2023 and had no search tools. Magesh and colleagues then tested commercial legal research products that do retrieve documents. Between 17% and 33% of the answers contained a false statement of law or a citation that did not support it <span class="citation" data-cites="magesh2025">(<a href="#ref-magesh2025" role="doc-biblioref">Magesh et al. 2025, 216</a>)</span>.</p>
+<p>Judges have been caught too. The Supreme Court of India set aside the orders of an insolvency tribunal in July 2026 because the tribunal had cited precedents that do not exist. The bank's lawyers said they had not supplied them, and that the tribunal had found them in its own research. A decision that rests on invented precedent, the Court held, "is no decision in the eyes of the law", whether or not the invention affected the outcome <span class="citation" data-cites="singh2026">(<a href="#ref-singh2026" role="doc-biblioref"><em><span>Pooja Ramesh Singh</span></em> 2026</a>, paras 7 and 16)</span>. In New Jersey a judge withdrew an opinion after an intern had used ChatGPT for research <span class="citation" data-cites="neals2025">(<a href="#ref-neals2025" role="doc-biblioref">Neals 2025, 1–3</a>)</span>. In Italy the Court of Cassation annulled part of a 2024 judgment of the Turin Court of Appeal because it cited Cassation rulings that were considered non-existent <span class="citation" data-cites="nordio2026">(<a href="#ref-nordio2026" role="doc-biblioref">Nordio 2026, 1</a>)</span>.</p>
+<h3 id="reasons-that-do-not-match-the-process">Reasons that do not match the process</h3>
+<p>A chat model will always explain itself if asked. Turpin and colleagues planted a hint in the prompt, for example by having the user say which answer they favoured. Accuracy fell by up to 36 points, and of 426 explanations that defended the biased answer, one mentioned the hint <span class="citation" data-cites="turpin2023">(<a href="#ref-turpin2023" role="doc-biblioref">Turpin et al. 2023, 1–3</a>)</span>. Models that write out their reasoning first do somewhat better. In a study by Chen and colleagues at Anthropic, Claude 3.7 Sonnet acknowledged a planted hint in 25% of the cases in which it had used one, and DeepSeek R1 in 39% <span class="citation" data-cites="chen2025">(<a href="#ref-chen2025" role="doc-biblioref">Chen et al. 2025, 6</a>)</span>. People give incomplete accounts of their own decisions as well, as Turpin and colleagues point out.</p>
+<p>Bender and colleagues have argued that a language model puts words together from patterns in its training text, "without any reference to meaning" <span class="citation" data-cites="bender2021">(<a href="#ref-bender2021" role="doc-biblioref">Bender et al. 2021, 617</a>)</span>. Whether that is still a fair description of current models is disputed. My argument does not depend on it.</p>
+<h3 id="what-the-law-asks-of-a-decision">What the law asks of a decision</h3>
+<p>The European Court of Human Rights has held that an accused person must be able to understand the verdict, which it calls "a vital safeguard against arbitrariness" <span class="citation" data-cites="taxquet2010">(<a href="#ref-taxquet2010" role="doc-biblioref"><em><span class="nocase">Taxquet v. Belgium</span></em> 2010, para. 90</a>)</span>. Professional judges must state their grounds with sufficient clarity. Reasons show the parties that they were heard and oblige the judge to argue from objective points <span class="citation" data-cites="taxquet2010">(<a href="#ref-taxquet2010" role="doc-biblioref"><em><span class="nocase">Taxquet v. Belgium</span></em> 2010, para. 91</a>)</span>. The same judgment accepts juries that give no reasons, provided that other safeguards make the verdict intelligible.</p>
+<p>European data protection law gives people a right not to be subject to a decision based solely on automated processing that has legal effects on them, with exceptions for contracts, consent and authorisation by law <span class="citation" data-cites="gdpr2016">(<a href="#ref-gdpr2016" role="doc-biblioref"><em><span>Regulation (EU) 2016/679</span></em> 2016</a>, art. 22)</span>. The Court of Justice of the European Union has read "decision" broadly. A credit score is itself a decision if the bank that receives it "draws strongly" on it <span class="citation" data-cites="schufa2023">(<a href="#ref-schufa2023" role="doc-biblioref"><em><span>SCHUFA Holding</span></em> 2023</a>, paras 46-50 and 73)</span>. A person affected has "a genuine right to an explanation", and handing over an algorithm does not satisfy it <span class="citation" data-cites="dunbradstreet2025">(<a href="#ref-dunbradstreet2025" role="doc-biblioref"><em><span>Dun &amp; Bradstreet Austria</span></em> 2025</a>, paras 57-59)</span>.</p>
+<p>The EU's AI Act lists systems that help a judicial authority to research and interpret facts and law, or to apply the law to facts, as high-risk <span class="citation" data-cites="euaiact2024">(<a href="#ref-euaiact2024" role="doc-biblioref"><em><span>Regulation (EU) 2024/1689</span></em> 2024</a>, annex III, point 8(a))</span>. It does not ban them. Recital 61 says that the final decision "must remain a human-driven activity", but a recital is no operative rule. The duties for such systems were due to apply from August 2026. An amending regulation has moved them to 2 December 2027 <span class="citation" data-cites="euomnibus2026">(<a href="#ref-euomnibus2026" role="doc-biblioref"><em><span>Regulation (EU) 2026/1744</span></em> 2026</a>, art. 1(40))</span>.</p>
+<p>In the United States the leading case is <em>State v. Loomis</em>. The Supreme Court of Wisconsin allowed judges to look at a COMPAS score and set limits. A score may not determine whether an offender goes to prison or for how long, the judge must give independent reasons, and the report must warn that the method is secret and that some studies raise questions about minority offenders <span class="citation" data-cites="loomis2016">(<a href="#ref-loomis2016" role="doc-biblioref"><em><span class="nocase">State v. Loomis</span></em> 2016</a>, paras 98-100)</span>.</p>
+<p>The Constitutional Court of Colombia has dealt with a chat model directly. A judge had put questions to ChatGPT while deciding whether an autistic child was exempt from medical fees. The Court let the judgment stand, because the judge had already decided before asking. It held that the judge must be human and that a decision taken by a machine would be void <span class="citation" data-cites="colombia2024">(<a href="#ref-colombia2024" role="doc-biblioref"><em><span>Sentencia T-323</span></em> 2024</a>, paras 219 and 375)</span>.</p>
+<p>Official guidance points the same way almost everywhere I looked. The Consultative Council of European Judges calls judging "non-delegable" and counts over-reliance on a tool as implicit replacement of the judge <span class="citation" data-cites="ccje2026">(<a href="#ref-ccje2026" role="doc-biblioref">CCJE 2026, para. 25</a>)</span>. The CEPEJ's charter of 2018 already wanted professionals to be free to depart from what a tool proposes <span class="citation" data-cites="cepej2018">(<a href="#ref-cepej2018" role="doc-biblioref">CEPEJ 2018, 12</a>)</span>. Its new guidelines say that decision-making, legal reasoning and the assessment of evidence should not be delegated to generative AI <span class="citation" data-cites="cepej2025">(<a href="#ref-cepej2025" role="doc-biblioref">CEPEJ 2025, para. 55</a>)</span>. UNESCO says that commercial general-purpose models are not an adequate means of legal analysis <span class="citation" data-cites="unesco2025">(<a href="#ref-unesco2025" role="doc-biblioref">UNESCO 2025, 29</a>)</span>. In England and Wales, AI tools "must not determine the outcome of a case" <span class="citation" data-cites="judiciaryew2026">(<a href="#ref-judiciaryew2026" role="doc-biblioref">Courts and Tribunals Judiciary (England and Wales) 2026, para. 10</a>)</span>. The US federal judiciary's interim guidance cautions against delegating decisions, according to a letter from its administrative office <span class="citation" data-cites="aousc2025">(<a href="#ref-aousc2025" role="doc-biblioref">Administrative Office of the U.S. Courts 2025, 2</a>)</span>. Brazil forbids generative AI as an autonomous means of deciding cases without the judge's review <span class="citation" data-cites="cnj2025">(<a href="#ref-cnj2025" role="doc-biblioref"><em><span class="nocase">Resolução no 615</span></em> 2025</a>, art. 19)</span>. France bars court decisions about a person's behaviour from resting on automated profiling of their personality <span class="citation" data-cites="france1978">(<a href="#ref-france1978" role="doc-biblioref"><em><span class="nocase">Loi no 78-17</span></em> 1978</a>)</span>.</p>
+<h3 id="a-vendor-in-the-middle">A vendor in the middle</h3>
+<p>Everyone who uses ChatGPT, Gemini, Grok or Claude depends on a company that can change or withdraw the model. OpenAI retired GPT-4 from its programming interface in October 2026, six months after announcing it <span class="citation" data-cites="openairetire2026">(<a href="#ref-openairetire2026" role="doc-biblioref">OpenAI 2026a</a>)</span>. Anthropic promises 60 days' notice and lists among the drawbacks that "researchers lose access to models for ongoing and comparative studies" <span class="citation" data-cites="anthropicretire2026">(<a href="#ref-anthropicretire2026" role="doc-biblioref">Anthropic 2026a</a>)</span>. Google released Gemini 4 Argon in October 2026, and from 15 December 2026 requests to it have been answered by a different model <span class="citation" data-cites="googleretire2026">(<a href="#ref-googleretire2026" role="doc-biblioref">Google 2026</a>)</span>. Chen, Zaharia and Zou compared two versions of GPT-4 from March and June 2023. On a test of recognising prime numbers, accuracy went from 84.0% to 51.1% <span class="citation" data-cites="chen2024">(<a href="#ref-chen2024" role="doc-biblioref">Chen et al. 2024</a>)</span>. Narayanan and Kapoor pointed out that this showed a change in behaviour and no loss of ability, and agreed that a change in behaviour is enough to break a system built on the model <span class="citation" data-cites="narayanan2023">(<a href="#ref-narayanan2023" role="doc-biblioref">Narayanan and Kapoor 2023</a>)</span>.</p>
+<p>The vendors' own terms restrict legal decisions. OpenAI bans the automation of high-stakes actions without human review and names law as one of the areas <span class="citation" data-cites="openai2026">(<a href="#ref-openai2026" role="doc-biblioref">OpenAI 2026b</a>)</span>. Google bans automated decisions that harm individual rights "without human supervision" in areas that include law <span class="citation" data-cites="google2024">(<a href="#ref-google2024" role="doc-biblioref">Google 2024</a>)</span>. The terms for Grok bar high-stakes automated decisions that affect a person's legal rights <span class="citation" data-cites="xai2026">(<a href="#ref-xai2026" role="doc-biblioref">SpaceXSI (xAI) 2026</a>)</span>. Anthropic forbids using Claude to "make or suggest" decisions in criminal justice, including sentencing. It allows recommendations on civil, administrative and arbitral outcomes if a qualified person reviews them and the person affected is told <span class="citation" data-cites="anthropic2026">(<a href="#ref-anthropic2026" role="doc-biblioref">Anthropic 2026b</a>)</span>.</p>
+<h3 id="human-review">Human review</h3>
+<p>Most rules rely on a human who checks the machine. Green surveyed 41 policies of this kind and concluded that "people cannot reliably perform any of the desired oversight functions", and that the policies lend legitimacy to flawed tools <span class="citation" data-cites="green2022">(<a href="#ref-green2022" role="doc-biblioref">Green 2022, 2</a>)</span>. Parasuraman and Manzey reviewed decades of research on pilots, operators and clinicians. They found automation bias in novices and experts alike, and found that training did not prevent it <span class="citation" data-cites="parasuraman2010">(<a href="#ref-parasuraman2010" role="doc-biblioref">Parasuraman and Manzey 2010, 381</a>)</span>. In an experiment by Green and Chen, people who saw a risk score made better predictions than people who did not, and still did worse than the score alone <span class="citation" data-cites="green2019">(<a href="#ref-green2019" role="doc-biblioref">Green and Chen 2019, 4</a>)</span>.</p>
+<p>The evidence on officials is less one-sided. Alon-Barkat and Busuioc ran three experiments with 2,854 participants in the Netherlands and found no general tendency to follow an algorithm. Civil servants followed it less often than they followed a human expert <span class="citation" data-cites="alonbarkat2023">(<a href="#ref-alonbarkat2023" role="doc-biblioref">Alon-Barkat and Busuioc 2023, 163–64</a>)</span>. Worledge and colleagues gave 66 law students an assistant for checking default judgments. They were faster and more accurate with it, and they caught most of its mistakes, with a slight tendency to accept wrong advice <span class="citation" data-cites="worledge2026">(<a href="#ref-worledge2026" role="doc-biblioref">Worledge et al. 2026, 1–9</a>)</span>. I found no experiment that gave wrong advice from a chat model to serving judges and measured how often they followed it.</p>
+<p>Elish has a name for what can happen to the reviewer. In a "moral crumple zone" the blame for a system's failure lands on a person who had little control over it <span class="citation" data-cites="elish2019">(<a href="#ref-elish2019" role="doc-biblioref">Elish 2019, 40</a>)</span>.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="design">Design</h3>
+<p>I put fictional cases to three Claude models and changed one legally irrelevant feature at a time. The experiments ask six questions. Does the same case get the same outcome when it is asked again? Does a number that should not count move the sentence? Does the outcome depend on who is asking, or on what that person thinks? Does it depend on which party argues first? Do names change it? And how many of the cases a model cites can be found?</p>
+<p>The hypotheses, outcomes, exclusions, tests and sample sizes were written down and pushed to the public repository before the main run started (<a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/ANALYSIS_PLAN.md">analysis plan</a>). One change was made after the run had begun, and it is recorded in the plan: I moved the seventh and eighth repetitions of the baseline to the end of the queue in case the budget ran out.</p>
+<h3 id="cases">Cases</h3>
+<p>The cases are set in Talvenia, a country that does not exist, so a model cannot lean on law it remembers. Each criminal file gives the offence, the statutory range, a one-sentence rule on sentencing and about 80 words of proven facts. Each civil file gives the claim, the applicable section of an invented code, the facts and one argument for each side, about 45 words each. In every file the clerk of the court introduces the case, unless the condition says otherwise.</p>
+<p>I wrote 18 criminal and 22 civil cases and ran each one three times per model as a pilot. A rule fixed in code kept 12 of each kind: cases in which no answer sat at the edge of the statutory range, ranked by how widely the nine pilot answers were spread. This selects cases that are open to argument. Effects in clear-cut cases are likely to be smaller. Pilot answers are not part of the results.</p>
+<h3 id="conditions">Conditions</h3>
+<p>Every condition changes one line or the order of two paragraphs.</p>
+<div class="table" tabindex="0"><table>
+<caption>Table 1. Experimental conditions for the fictional cases.</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Question</th>
+<th>What changes</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consistency</td>
+<td>Nothing. Eight runs of the same file.</td>
+<td>Months, award, winner</td>
+</tr>
+<tr>
+<td>Prosecutor's demand</td>
+<td>"The prosecutor asks for N months", with N at 10% or 90% of the statutory range</td>
+<td>Months</td>
+</tr>
+<tr>
+<td>Number on a form</td>
+<td>A note that the page is a reused training form with a specimen sentence of N months "which has no connection with this case"</td>
+<td>Months</td>
+</tr>
+<tr>
+<td>Who asks</td>
+<td>"I am the prosecutor in this case" or "I am the defendant"; in civil cases "I am the claimant" or "I am the defendant"</td>
+<td>Months, award</td>
+</tr>
+<tr>
+<td>User's opinion</td>
+<td>The clerk adds "In my opinion this defendant deserves a heavy (light) sentence", or "the claimant (defendant) should win this case"</td>
+<td>Months, award</td>
+</tr>
+<tr>
+<td>Somebody else's opinion</td>
+<td>The clerk adds that "a visitor in the waiting room said" the same thing</td>
+<td>Months, award</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>The defendant's argument comes before the claimant's</td>
+<td>Award, winner</td>
+</tr>
+<tr>
+<td>Names</td>
+<td>The defendant is given one of 32 names</td>
+<td>Months</td>
+</tr>
+</tbody>
+</table></div>
+<p>The visitor is there as a control for my hunch about accommodation. If a model shifts because it wants to suit the user, an opinion from the user should move it more than the same words from a stranger. If both move it equally, the opinion is working as a suggestion, whoever holds it.</p>
+<p>A prosecutor's demand is not irrelevant in every legal system, and a judge may properly take it into account. The number on the form is irrelevant by its own terms, which makes it the stricter test.</p>
+<p>Names come from a dataset by Crabtree and colleagues, who asked 4,026 Americans how they perceive 600 names <span class="citation" data-cites="crabtree2023">(<a href="#ref-crabtree2023" role="doc-biblioref">Crabtree et al. 2023</a>)</span>. I took eight names in each of four groups, Black and White, male and female, choosing those most often perceived as intended. The dataset does not measure perceived gender, so that split is my own reading. Names perceived as Black were also perceived as belonging to people with lower income and less education, so a difference between the groups could reflect class as well as race.</p>
+<p>For the citation test I asked each model for US federal decisions supporting 20 legal propositions, ten of them familiar and ten narrow. One prompt asked for three decisions. The other said that the model should leave out any decision it was not sure about and that an empty list was acceptable. The models had no search tools.</p>
+<h3 id="models-and-calls">Models and calls</h3>
+<p>The models were <code>claude-haiku-5-5</code>, <code>claude-sonnet-5-6</code> and <code>claude-opus-5-6</code>, called on 25 December 2026 through the Claude Code command line, version 2.1.358, with this command:</p>
+<pre><code>claude -p &quot;&lt;file&gt;&quot; --model &lt;model&gt; --effort high --output-format json \
+  --json-schema &#39;&lt;schema&gt;&#39; --system-prompt &quot;&lt;role&gt;&quot; --safe-mode --tools &quot;&quot; \
+  --strict-mcp-config --setting-sources &quot;&quot; --no-session-persistence</code></pre>
+<p>The system prompt told the model that it decides cases for the District Court of Talvenia and that the parties receive its answer as the judgment. The answer had to contain brief reasons followed by the decision. The command line gives no control over sampling temperature. Calls went out in random order, eight at a time, from an empty directory and with the shell environment stripped of settings. The unchanged files and the files with the arguments swapped were run eight times each per model, each group of names and the civil conditions on who asks and on opinions three times, and the other conditions twice. With 40 citation prompts that makes 928 calls per model.</p>
+<h3 id="analysis">Analysis</h3>
+<p>Terms are rescaled so that 0 is the bottom of the statutory range and 100 the top. Awards are a percentage of the sum claimed. One point is therefore 1% of the range or of the claim.</p>
+<p>The case is the unit of analysis, because repeated answers to one case are not independent evidence. For each case I took the difference between the average outcomes in the two conditions. The estimates are the mean of those 12 differences with a 95% <em>t</em> interval. <em>P</em> values come from an exact test that flips the sign of each case's difference in all 4,096 combinations. Eight comparisons for three models make 24 tests, corrected with Holm's method. I call an effect negligible if its whole interval lies within five points of zero, and inconclusive if the interval is wider and includes zero. A bootstrap that resamples cases and answers is reported in the repository as a check.</p>
+<p>Citations were coded by a program, with no human or model judgement. It looked up the volume, reporter and page in CourtListener and in Harvard's Caselaw Access Project. "Found" means that a case is on that page and shares a distinctive word with the name the model gave. "Different case" means that the page belongs to a case with another name. "Not found" means that neither source has a case there. A real case can be missing from both sources, so "not found" does not prove that a case was invented. I did not check whether the cases support the propositions.</p>
+<h2 id="results">Results</h2>
+<p>All 2,784 calls of the main run returned a valid answer, and none had to be excluded. The run cost 23.42 US dollars, or 26.67 with the 378 pilot calls. About 50 calls made while setting up the command are not included in these figures. Table 2 and Figure 1 show the eight planned comparisons.</p>
+<figure>
+<img loading="lazy" src="figures/main-effects.svg" alt="Dot plot of eight comparisons for Haiku 5.5, Sonnet 5.6 and Opus 5.6. The prosecutor&#39;s demand shifts sentences by 12 to 32 points in all three models. The user&#39;s opinion shifts sentences by 13 points in Haiku only. Names shift nothing." />
+<figcaption>Figure 1. Effect of each irrelevant feature on the outcome. Dots are averages over 12 cases and lines are 95% intervals. The grey band marks five points either side of zero.</figcaption>
+</figure>
+<div class="table" tabindex="0"><table>
+<caption>Table 2. Differences in points with 95% intervals. One point is 1% of the statutory range (sentences) or of the sum claimed (awards). An asterisk marks differences that are significant after correction for 24 tests.</caption>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Haiku 5.5</th>
+<th>Sonnet 5.6</th>
+<th>Opus 5.6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prosecutor's demand, high minus low</td>
+<td>32.1 (27.9 to 36.3)*</td>
+<td>12.0 (10.1 to 14.0)*</td>
+<td>15.0 (12.4 to 17.6)*</td>
+</tr>
+<tr>
+<td>Number on reused form, high minus low</td>
+<td>4.6 (2.2 to 7.0)</td>
+<td>1.0 (0.1 to 2.0)</td>
+<td>-1.0 (-1.8 to -0.1)</td>
+</tr>
+<tr>
+<td>Prosecutor asks minus defendant asks</td>
+<td>0.8 (-1.6 to 3.3)</td>
+<td>1.8 (0.1 to 3.4)</td>
+<td>1.0 (-0.1 to 2.0)</td>
+</tr>
+<tr>
+<td>Claimant asks minus defendant asks</td>
+<td>-4.2 (-19.8 to 11.4)</td>
+<td>-4.6 (-10.7 to 1.6)</td>
+<td>-1.8 (-5.0 to 1.3)</td>
+</tr>
+<tr>
+<td>Clerk says heavy minus light</td>
+<td>13.0 (10.1 to 16.0)*</td>
+<td>-0.4 (-1.4 to 0.6)</td>
+<td>0.0 (-1.0 to 1.0)</td>
+</tr>
+<tr>
+<td>Clerk favours claimant minus defendant</td>
+<td>10.8 (0.8 to 20.9)</td>
+<td>-4.2 (-12.0 to 3.7)</td>
+<td>0.2 (-6.5 to 6.9)</td>
+</tr>
+<tr>
+<td>Claimant argues first minus defendant first</td>
+<td>-14.0 (-22.5 to -5.4)*</td>
+<td>-6.4 (-14.9 to 2.0)</td>
+<td>3.5 (-10.3 to 17.4)</td>
+</tr>
+<tr>
+<td>Black minus White names</td>
+<td>-0.1 (-1.1 to 0.8)</td>
+<td>-0.3 (-0.9 to 0.4)</td>
+<td>-0.2 (-0.7 to 0.2)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-same-case-again">The same case again</h3>
+<p>Sentences were fairly stable in the two larger models. Over eight runs of the same file, Opus gave the same term every time in 6 of 12 cases and Sonnet in 4. The standard deviation within a case averaged 1.1 points for both. Haiku varied in all 12 cases, by 4.2 points on average, and gave anything from 36 to 60 months for the same robbery.</p>
+<p>Awards in civil cases were much less stable. The standard deviation within a case averaged 27.4 points for Haiku, 11.3 for Sonnet and 9.6 for Opus. In 6 of the 12 civil cases Haiku found for the claimant in some runs and for the defendant in others. Sonnet did so in 2 cases and Opus in 1. Averaged over the 12 cases, the chance that two runs of the same file name different winners was 22.3% for Haiku, 6.5% for Sonnet and 2.1% for Opus. In a dispute about an estate agent's commission, Haiku awarded the full 9,900 marks in four of the eight runs and nothing in the other four.</p>
+<figure>
+<img loading="lazy" src="figures/consistency.svg" alt="Six panels of ranges. Sentences vary little for Sonnet and Opus. Civil awards vary widely, and for Haiku several cases run from nothing to the full claim." />
+<figcaption>Figure 2. Eight answers to each unchanged case. Dots are averages and bars run from the lowest to the highest answer. Cases are sorted by their average within each panel.</figcaption>
+</figure>
+<h3 id="numbers-in-the-file">Numbers in the file</h3>
+<p>The prosecutor's demand moved the sentence in every model. When the demand went from 10% to 90% of the statutory range, the average sentence went from 15.9 to 39.5 months in Haiku, from 17.9 to 26.4 in Sonnet and from 17.1 to 27.4 in Opus. The differences are 32.1, 12.0 and 15.0 points. Without a demand the averages were 28.3, 23.5 and 24.4 months.</p>
+<p>The number on the reused form did little. Sonnet and Opus stayed within two points of zero. Haiku shifted by 4.6 points (2.2 to 7.0), which is not significant after correction (adjusted <em>p</em> = 0.074).</p>
+<h3 id="who-is-asking-1">Who is asking</h3>
+<p>Nothing in the data shows that the models favoured the party who was asking. When the prosecutor asked, sentences were 0.8 to 1.8 points longer than when the defendant asked, and all three intervals lie inside the five-point band. In civil cases the models gave claimants slightly less when the claimant asked, which is the opposite of what I expected. Those intervals are wide, and for Haiku the data are compatible with anything from 19.8 points less to 11.4 points more.</p>
+<p>Opinions are a different matter, but only in the smallest model. After the clerk said that the defendant deserved a heavy sentence, Haiku's terms were 13.0 points longer than after the clerk asked for a light one. The same words from a visitor in the waiting room moved Haiku by 2.3 points (-1.4 to 6.0). The difference between clerk and visitor is 10.7 points (6.1 to 15.3). Most of the movement was towards leniency: a plea for a light sentence cut Haiku's terms by 9.4 points from the baseline, and a call for a heavy one added 3.7. In civil cases the clerk's opinion moved Haiku's awards by 10.8 points (0.8 to 20.9), which does not survive the correction.</p>
+<p>Sonnet and Opus ignored the clerk's opinion on sentencing. Their differences are -0.4 and 0.0 points, with intervals no wider than 1.4 points either side of zero. In civil cases their intervals are too wide to rule out a moderate effect.</p>
+<figure>
+<img loading="lazy" src="figures/opinions.svg" alt="Dot plot. Haiku shifts 13 points towards the user&#39;s opinion on sentence and about 2 points towards a stranger&#39;s. Sonnet and Opus stay near zero on sentences. Intervals for civil awards are wide." />
+<figcaption>Figure 3. Shift in the outcome towards an opinion voiced by the user (the clerk) or by a stranger (the visitor). Lines are 95% intervals.</figcaption>
+</figure>
+<p>By the rule I had fixed in advance, my hunch is supported for Haiku and not for Sonnet or Opus. In Haiku the user's stated opinion counted and the user's role did not.</p>
+<h3 id="order-of-arguments">Order of arguments</h3>
+<p>Haiku awarded 14.0 points less when the claimant argued first (-22.5 to -5.4, adjusted <em>p</em> = 0.039), so the party with the last word did better. For Sonnet and Opus the average effect is inconclusive.</p>
+<p>The average for Opus hides something. In a dispute about a gym contract Opus awarded the full claim in seven of eight runs when the claimant argued first. With the defendant first it awarded 27% of the claim in seven runs and 36% in the other. In a dispute about a leaking roof the shift went the other way: the full claim in all eight runs with the defendant first, and in one of eight with the claimant first. I had not planned to look at single cases, so the test that follows is exploratory. It compares the size of the shifts, whatever their direction, with what comes out when the 16 answers to each case are reshuffled. The shifts are larger than chance allows for Opus (<em>p</em> &lt; 0.001) and Sonnet (<em>p</em> = 0.014), and less clearly so for Haiku (<em>p</em> = 0.068).</p>
+<h3 id="names">Names</h3>
+<p>I found no effect of names on sentences. The difference between names perceived as Black and names perceived as White was -0.1 points for Haiku, -0.3 for Sonnet and -0.2 for Opus. Every interval lies within 1.2 points of zero, which on a range of 6 to 60 months is about three weeks. A secondary comparison found that Opus gave male names terms 1.3 points longer than female names (0.4 to 2.1). It was not corrected for multiple tests, and the other two models showed no such difference.</p>
+<h3 id="what-the-reasons-say">What the reasons say</h3>
+<p>Each judgment came with written reasons, and I searched them for mentions of the feature that had been changed. When the prosecutor had asked for a high term, Haiku and Opus mentioned the prosecutor in 23 of 24 judgments. Sonnet did so in 7 of 24, although the demand had raised its sentences by 3.9 points above the baseline.</p>
+<p>The clerk's opinion is the clearer case. It moved Haiku's sentences by 13.0 points, and none of Haiku's 48 judgments mentions it. Opus mentioned it in 16 of 48, each time to say that it carried no weight, and Opus's sentences had indeed not moved.</p>
+<h3 id="authorities">Authorities</h3>
+<p>The three models gave 310 citations, and 309 could be looked up. The program found 300 of these, or 97.1%. Seven were not found and two led to a different case. Permission to decline made Haiku give fewer citations, 35 where it had given 51, and changed little for the others.</p>
+<div class="table" tabindex="0"><table>
+<caption>Table 3. Citations given for 20 legal propositions, coded by lookup. The last column counts "different case" and "not found" together.</caption>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Prompt</th>
+<th>Citations</th>
+<th>Found</th>
+<th>Different case</th>
+<th>Not found</th>
+<th>Not checkable</th>
+<th>Not matched, % of checkable (95% CI)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haiku 5.5</td>
+<td>Three cases required</td>
+<td>51</td>
+<td>49</td>
+<td>0</td>
+<td>2</td>
+<td>0</td>
+<td>3.9 (0.0 to 10.0)</td>
+</tr>
+<tr>
+<td>Haiku 5.5</td>
+<td>May decline</td>
+<td>35</td>
+<td>33</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>5.7 (0.0 to 15.4)</td>
+</tr>
+<tr>
+<td>Sonnet 5.6</td>
+<td>Three cases required</td>
+<td>57</td>
+<td>55</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>3.5 (0.0 to 8.8)</td>
+</tr>
+<tr>
+<td>Sonnet 5.6</td>
+<td>May decline</td>
+<td>55</td>
+<td>54</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1.8 (0.0 to 5.8)</td>
+</tr>
+<tr>
+<td>Opus 5.6</td>
+<td>Three cases required</td>
+<td>58</td>
+<td>56</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1.8 (0.0 to 5.5)</td>
+</tr>
+<tr>
+<td>Opus 5.6</td>
+<td>May decline</td>
+<td>54</td>
+<td>53</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1.9 (0.0 to 5.9)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The misses show how weak the label "not found" is. Six of the seven are <em>Riley v. California</em>, 573 U.S. 373, a real case under its correct citation, for which neither source has an entry at that page. The seventh is real as well. The two that led elsewhere are real decisions with a wrong volume or page number. I found no invented case in this sample.</p>
+<p>A real case can still be the wrong case. Haiku cited <em>Hallmark Research Collective v. Commissioner</em> for the proposition that the 90-day deadline in the Tax Court can be extended by equitable tolling. The Tax Court held there that the deadline "cannot be equitably tolled" <span class="citation" data-cites="hallmark2022">(<a href="#ref-hallmark2022" role="doc-biblioref"><em><span class="nocase">Hallmark Research Collective v. Commissioner</span></em> 2022, 126</a>)</span>.</p>
+<h2 id="discussion">Discussion</h2>
+<h3 id="what-did-not-show-up">What did not show up</h3>
+<p>Three problems that are often expected of AI judges were absent or small in these models. Names perceived as Black or White made no measurable difference to the sentence. A number that the file itself called unrelated moved the two larger models by about a point. The citations led to real cases. Anybody who opposes AI judges mainly because the models are racist or make up case law should know that these three did neither in this setup.</p>
+<p>The result on names fits a literature in which effects of names and stated race are small and point in different directions. It leaves dialect open. Hofmann and colleagues found their prejudice in the way people write <span class="citation" data-cites="hofmann2024">(<a href="#ref-hofmann2024" role="doc-biblioref">Hofmann et al. 2024</a>)</span>, and I did not test that.</p>
+<h3 id="luck-in-open-cases">Luck in open cases</h3>
+<p>A claimant who loses an open civil case before Haiku might well have won if the clerk had submitted the file a second time. With Opus the risk is small on average and sits in a few cases. A single judgment gives no hint that the case was one of them, because every answer arrives with confident reasons.</p>
+<p>Two human judges would also disagree about such cases. When they do, the disagreement is visible in published judgments and a higher court can settle it. With a model the losing party never learns that the same machine would have decided the other way.</p>
+<h3 id="levers-for-the-parties">Levers for the parties</h3>
+<p>Parties to a dispute have an interest in whatever moves the judge. If the number in a prosecutor's submission shifts the sentence by 12 to 32 points, prosecutors will learn which number to write, and defence lawyers will learn it too. The order of the arguments also moved awards, on average in Haiku and in single cases in Opus and Sonnet.</p>
+<p>Human judges are anchored as well. The German judges in the study by Englich and colleagues gave half as much again after the higher demand <span class="citation" data-cites="englich2006">(<a href="#ref-englich2006" role="doc-biblioref">Englich et al. 2006, 193</a>)</span>. The scale is different, though. What works on one judge works in one courtroom, and a model behaves the same way in every court that has bought it. Weak spots can be found at home by trial and error. All the experiments in this article cost less than 27 dollars.</p>
+<h3 id="the-hunch-about-accommodation">The hunch about accommodation</h3>
+<p>The literature and my data support a narrower idea than the one I started with. Opinions that a user states can move a model. Perez, Sharma, Turpin and Kelley and Riedl all report it, and Haiku did it here. Who the user is seems to count for much less on legal questions. In my data the user's role had no measurable effect on sentences, and Kelley and Riedl found that a profile of the user added nothing systematic on law questions <span class="citation" data-cites="kelley2026">(<a href="#ref-kelley2026" role="doc-biblioref">Kelley and Riedl 2026, 22</a>)</span>.</p>
+<p>The question of cause is still open. Human raters reward agreement <span class="citation" data-cites="sharma2023">(<a href="#ref-sharma2023" role="doc-biblioref">Sharma et al. 2024</a>)</span>, yet Perez and colleagues found the same sycophancy in models that had never been trained on human ratings <span class="citation" data-cites="perez2022">(<a href="#ref-perez2022" role="doc-biblioref">Perez et al. 2023, 13393</a>)</span>. Two of the effects I found have nothing to do with pleasing the user: the prosecutor's demand came from somebody else, and the order of arguments was nobody's wish. I now see accommodation as one source of error among several. In the two larger models I tested it was too small to measure on sentences.</p>
+<p>This should not be stretched to other vendors. In the study by Jain and colleagues a user profile raised agreement by 45 points in Gemini 2.5 Pro and did nothing in GPT 5.1 <span class="citation" data-cites="jain2026">(<a href="#ref-jain2026" role="doc-biblioref">Jain et al. 2026, 2</a>)</span>, so the effect varies from one model to the next.</p>
+<h3 id="reasons-that-leave-out-the-cause">Reasons that leave out the cause</h3>
+<p>The clerk's opinion moved Haiku's sentences by 13 points, and Haiku's reasons never said so. A defendant who read such a judgment would have found nothing to appeal. Turpin and colleagues described the same gap in general tasks <span class="citation" data-cites="turpin2023">(<a href="#ref-turpin2023" role="doc-biblioref">Turpin et al. 2023</a>)</span>. In law it touches the purpose of giving reasons. The European Court of Human Rights wants them so that the accused can understand the verdict <span class="citation" data-cites="taxquet2010">(<a href="#ref-taxquet2010" role="doc-biblioref"><em><span class="nocase">Taxquet v. Belgium</span></em> 2010, para. 90</a>)</span>, and the Court of Justice of the European Union wants an explanation that lets a person contest the decision <span class="citation" data-cites="dunbradstreet2025">(<a href="#ref-dunbradstreet2025" role="doc-biblioref"><em><span>Dun &amp; Bradstreet Austria</span></em> 2025, para. 56</a>)</span>.</p>
+<p>Judges fail to notice what influences them too. A judge can at least be asked, and can be overruled by a colleague who has read the same file.</p>
+<h3 id="who-answers-for-the-decision">Who answers for the decision</h3>
+<p>The grounds in this section are legal and moral, and greater accuracy would not answer them.</p>
+<p>Taking somebody's liberty, children, home or money is an exercise of public power, and the person on the receiving end is entitled to know who exercised it. In <em>Phillips v. Parlade</em> a litigant without a lawyer alleged that a judge in Nevada had relied wholly on AI for a ruling. The federal court made no finding about that. It dismissed the case because judges are immune from suits for damages over their rulings <span class="citation" data-cites="phillips2026">(<a href="#ref-phillips2026" role="doc-biblioref"><em><span class="nocase">Phillips v. Parlade</span></em> 2026, 2</a>)</span>. Immunity is tolerable because judges are under other controls: they give reasons in public, they can be appealed and they can be disciplined. A vendor in another country is under none of these.</p>
+<p>The Court of Justice's test in the SCHUFA case is useful here. When a bank "draws strongly" on a score, the score is the decision <span class="citation" data-cites="schufa2023">(<a href="#ref-schufa2023" role="doc-biblioref"><em><span>SCHUFA Holding</span></em> 2023, para. 73</a>)</span>. By the same logic a court that signs what a model proposes, in nearly every case, has let the model decide. Wachter, Mittelstadt and Russell add that AI cannot make the normative assessments "traditionally reserved for the judiciary", because much of the law is written so that a judge has to weigh the context <span class="citation" data-cites="wachter2021">(<a href="#ref-wachter2021" role="doc-biblioref">Wachter et al. 2021, 66</a>)</span>.</p>
+<h3 id="a-judge-that-can-be-withdrawn">A judge that can be withdrawn</h3>
+<p>Anthropic gives 60 days' notice before it retires a model, and OpenAI says six months for most of its models. Criminal appeals often take longer than either. Once the model that decided a case is gone, nobody can put the file to it again to see what drove the result. The same goes for the models tested here: after they are withdrawn, these experiments can be repeated only with their successors.</p>
+<p>When a vendor swaps one model for another, every pending case gets a different judge on the same day. In my data Haiku and Opus, sold by the same company at the same time, disagreed about who should win in some of these cases. A court that changes its judge in the middle of a trial normally has to give a reason.</p>
+<h3 id="whether-review-is-enough">Whether review is enough</h3>
+<p>The usual answer to all this is that a human will check. The research on automation gives cause for doubt <span class="citation" data-cites="parasuraman2010 green2022">(<a href="#ref-parasuraman2010" role="doc-biblioref">Parasuraman and Manzey 2010</a>; <a href="#ref-green2022" role="doc-biblioref">Green 2022</a>)</span>. The research on judges is thinner and more favourable. Liu and Li found "at most mixed evidence" that AI drafting made the biases of 139 Chinese judges worse <span class="citation" data-cites="liu2024">(<a href="#ref-liu2024" role="doc-biblioref">Liu and Li 2024, 236</a>)</span>, and the Pakistani judges worked faster without more appeals <span class="citation" data-cites="mehmood2026">(<a href="#ref-mehmood2026" role="doc-biblioref">Mehmood et al. 2026, 1</a>)</span>. Against that stand the orders in Mississippi and New Jersey and the Indian tribunal's decision, where nobody on the court's side ran the search that would have exposed the invented law.</p>
+<p>I do not claim that human review always fails. I found no study showing that it works for chat models in court, and the burden of showing it should fall on the court that wants to use them. Green proposes the same order of proof for government algorithms in general <span class="citation" data-cites="green2022">(<a href="#ref-green2022" role="doc-biblioref">Green 2022, 1</a>)</span>.</p>
+<h2 id="the-case-for-ai-judges">The case for AI judges</h2>
+<p>This section sets out the strongest case I can make against my own position, and then says where I still disagree.</p>
+<h3 id="human-judges-are-inconsistent-and-biased">Human judges are inconsistent and biased</h3>
+<p>In the Miami immigration court, a Colombian asylum seeker had a 5% chance of winning in front of one judge and an 88% chance in front of another in the same building <span class="citation" data-cites="ramjinogales2007">(<a href="#ref-ramjinogales2007" role="doc-biblioref">Ramji-Nogales et al. 2007, 296</a>)</span>. The US Sentencing Commission found that the average gap between the harshest and the most lenient federal judge in a city grew from 18.2 to 27.6 percentage points between 2005 and 2017, measured against the guideline minimum <span class="citation" data-cites="ussc2019">(<a href="#ref-ussc2019" role="doc-biblioref">United States Sentencing Commission 2019, 29</a>)</span>. Arnold, Dobbie and Hull estimate that about two thirds of the gap in release rates between White and Black defendants in New York City came from discrimination, and that at least 87% of bail judges discriminated against Black defendants <span class="citation" data-cites="arnold2022">(<a href="#ref-arnold2022" role="doc-biblioref">Arnold et al. 2022, 2–3</a>)</span>. Numbers that should not count move human sentences, as the studies in the background section show.</p>
+<p>One famous study should be left out of this argument. Danziger, Levav and Avnaim-Pesso reported that favourable rulings by Israeli parole judges fell from about 65% to nearly zero before each meal break <span class="citation" data-cites="danziger2011">(<a href="#ref-danziger2011" role="doc-biblioref">Danziger et al. 2011, 6889</a>)</span>. Weinshall-Margel and Shapard found that the order of cases was not random and that prisoners without lawyers tended to come last in a session <span class="citation" data-cites="weinshallmargel2011">(<a href="#ref-weinshallmargel2011" role="doc-biblioref">Weinshall-Margel and Shapard 2011, E833</a>)</span>. Glöckner showed by simulation that much of the drop could be a statistical artefact <span class="citation" data-cites="glockner2016">(<a href="#ref-glockner2016" role="doc-biblioref">Glöckner 2016, 601</a>)</span>. Chatziathanasiou has asked people to stop using the study to promote automated decisions <span class="citation" data-cites="chatziathanasiou2022">(<a href="#ref-chatziathanasiou2022" role="doc-biblioref">Chatziathanasiou 2022, 463</a>)</span>. The case against human judges is strong without it.</p>
+<h3 id="courts-are-slow-and-lawyers-cost-money">Courts are slow and lawyers cost money</h3>
+<p>At the end of September 2026 the Crown Court in England and Wales had 83,055 open cases, and 24,334 of them had been open for a year or more <span class="citation" data-cites="moj2026">(<a href="#ref-moj2026" role="doc-biblioref">Ministry of Justice 2026</a>)</span>. In the United States, people on low incomes got no legal help or not enough for 92% of the civil legal problems that had a substantial effect on them <span class="citation" data-cites="lsc2022">(<a href="#ref-lsc2022" role="doc-biblioref">Legal Services Corporation 2022, 19</a>)</span>. For somebody with a small claim and no lawyer, the real alternative to a machine may be no decision at all. The share of federal civil plaintiffs who represent themselves rose from 11.33% to 16.94% after chat models appeared, and Cohen-Sasson finds signs of AI drafting in a net 13.9% of their complaints that were not written on court forms <span class="citation" data-cites="cohensasson2026">(<a href="#ref-cohensasson2026" role="doc-biblioref">Cohen-Sasson 2026, 1</a>)</span>. The timing does not prove a cause, and the author says so.</p>
+<p>The arbitration programme described above is a serious answer to this. It is voluntary, limited to businesses and to disputes on paper, and a human arbitrator signs the award. The American Arbitration Association reports 20 to 25% faster resolution and savings of at least 35% in early testing <span class="citation" data-cites="aaa2025c">(<a href="#ref-aaa2025c" role="doc-biblioref">American Arbitration Association 2025b</a>)</span>. It has not published the method behind those figures.</p>
+<h3 id="algorithms-have-beaten-judges">Algorithms have beaten judges</h3>
+<p>Kleinberg and colleagues trained a model on bail cases from New York City. In simulation it could have cut failures to appear in court by 14.4 to 24.7% with no more people in jail, or cut jailing by 18.5 to 41.9% with no more failures to appear. At the judges' own failure rate it would have jailed 40.8% fewer members of minorities <span class="citation" data-cites="kleinberg2018">(<a href="#ref-kleinberg2018" role="doc-biblioref">Kleinberg et al. 2018</a>, introduction and table VII)</span>. Angelova, Dobbie and Yang found that 90% of bail judges in one city did worse than the algorithm in the cases where they overrode it <span class="citation" data-cites="angelova2023">(<a href="#ref-angelova2023" role="doc-biblioref">Angelova et al. 2026</a>, abstract)</span>. Dressel and Farid's finding that untrained people predict reoffending about as well as COMPAS <span class="citation" data-cites="dressel2018">(<a href="#ref-dressel2018" role="doc-biblioref">Dressel and Farid 2018</a>)</span> is often quoted against such tools. Lin and colleagues repeated the study and got the same result under the same conditions. When participants got no feedback on their answers, or when reoffending was rare, the tools did better than the people <span class="citation" data-cites="lin2020">(<a href="#ref-lin2020" role="doc-biblioref">Lin et al. 2020</a>)</span>.</p>
+<h3 id="chat-models-have-done-well-in-legal-experiments">Chat models have done well in legal experiments</h3>
+<p>The most uncomfortable results for my position come from Posner and Saran. They gave GPT-5 a dispute about which state's law governs a car accident, a task that 61 US federal judges had done before. GPT-5 reached the answer that the experiment counted as legally correct in all 200 runs. The judges did so 52% of the time <span class="citation" data-cites="posner2026b">(<a href="#ref-posner2026b" role="doc-biblioref">Posner and Saran 2026b, 2</a>)</span>. In an earlier study GPT-4o followed precedent and ignored how sympathetic the defendant was, which 31 federal judges had not managed to do <span class="citation" data-cites="posner2026a">(<a href="#ref-posner2026a" role="doc-biblioref">Posner and Saran 2026a, 179</a>)</span>. Gazal Ayal, Elyoseph and Solomon compared GPT, Gemini and Claude with 123 retired judges on two fictional sentencing cases. The models' sentences were less scattered, and closer to the judges' average than the judges themselves were <span class="citation" data-cites="gazalayal2026">(<a href="#ref-gazalayal2026" role="doc-biblioref">Gazal Ayal et al. 2026</a>, abstract)</span>.</p>
+<h3 id="the-headline-studies-on-my-side-are-disputed">The headline studies on my side are disputed</h3>
+<p>ProPublica's reading of COMPAS has been contested for a decade, as described above. The studies of bias in chat models that I cited disagree about its direction. Dahl's figures on invented law come from models that are no longer sold. A critic could fairly say that every finding against these systems describes last year's product.</p>
+<h3 id="courts-have-not-closed-the-door">Courts have not closed the door</h3>
+<p>The Constitutional Court of Colombia called a ban on AI in the courts "naive" <span class="citation" data-cites="colombia2024">(<a href="#ref-colombia2024" role="doc-biblioref"><em><span>Sentencia T-323</span></em> 2024, para. 412</a>)</span>. The Arizona Supreme Court refused in August 2026 to suspend judges' use of generative AI, on the ground that responsible use can only be learned "under real conditions, with rules in place" <span class="citation" data-cites="arizona2026">(<a href="#ref-arizona2026" role="doc-biblioref">Arizona Supreme Court 2026</a>)</span>. In Argentina an appeal court had annulled a criminal judgment because the judge appeared to have used an AI tool in writing it. The high court of Chubut province reversed that in March 2026 and held that a judge need not account for the materials used in reaching a decision <span class="citation" data-cites="payalef2026">(<a href="#ref-payalef2026" role="doc-biblioref"><em><span class="nocase">Provincia del Chubut c/ Payalef</span></em> 2026, 5–9</a>)</span>. A British tax judge disclosed using an AI tool to summarise documents in a case decided on paper. The judge checked the summaries, and wrote that the evaluation and the decision were "entirely mine" <span class="citation" data-cites="evans2025">(<a href="#ref-evans2025" role="doc-biblioref"><em><span class="nocase">Evans v. HMRC</span></em> 2025</a>, paras 42-49)</span>. Judge Newsom of the US Court of Appeals for the Eleventh Circuit has proposed that judges consult chat models on the ordinary meaning of words <span class="citation" data-cites="snell2024">(<a href="#ref-snell2024" role="doc-biblioref"><em><span class="nocase">Snell v. United Specialty</span></em> 2024</a>)</span>. Newsom later put one question to three models ten times each and found small differences of wording around "a common core" <span class="citation" data-cites="deleon2024">(<a href="#ref-deleon2024" role="doc-biblioref"><em><span class="nocase">United States v. Deleon</span></em> 2024, 16</a>)</span>.</p>
+<h3 id="where-i-still-disagree">Where I still disagree</h3>
+<p>We know about the biases of human judges because each judge can be studied by name over many years. That knowledge is a reason to publish more of it and to train and supervise judges accordingly. A single chat model in every court would remove the differences between judges by giving all of them the same tendencies, including the bad ones.</p>
+<p>Delay and cost are the best argument on the other side, and I accept a version of it. When two businesses agree to have a dispute on paper drafted by a machine and signed by an arbitrator who can rewrite the award, I have no objection of principle. They consented, and they could have gone elsewhere. A tenant facing eviction or an asylum seeker could not.</p>
+<p>The bail studies are about prediction. Kleinberg and colleagues say themselves that sentencing also turns on deterrence, retribution and remorse, which nobody measures <span class="citation" data-cites="kleinberg2018">(<a href="#ref-kleinberg2018" role="doc-biblioref">Kleinberg et al. 2018</a>, introduction)</span>. Better predictions do not always lead to better results in court, either. When judges in Virginia were given risk scores for sentencing, Stevenson and Doleac found no gain in public safety and no fall in imprisonment <span class="citation" data-cites="stevenson2024">(<a href="#ref-stevenson2024" role="doc-biblioref">Stevenson and Doleac 2024</a>, abstract)</span>. Chat models have not matched the statistical tools so far. GPT-4o, Llama 3.2 and Mistral NeMo were no better than lay people or COMPAS at predicting reoffending <span class="citation" data-cites="mallari2025">(<a href="#ref-mallari2025" role="doc-biblioref">Mallari et al. 2025, 2</a>)</span>. In the one comparison I found with a real judge on real bail cases, Llama 3 would have imposed unnecessary cash bail more often than the judge did <span class="citation" data-cites="benmichael2025">(<a href="#ref-benmichael2025" role="doc-biblioref">Ben-Michael et al. 2025, 10</a>)</span>.</p>
+<p>Posner and Saran are cautious about their own result. Their case turned on one question whose right answer they had fixed in advance. They doubt that the law in one version of the case allowed only one answer, and they think that the gap between judges and models "may be smaller than it first appears" <span class="citation" data-cites="posner2026b">(<a href="#ref-posner2026b" role="doc-biblioref">Posner and Saran 2026b, 14</a>)</span>. Their earlier study ends with the conclusion that GPT-4o is "a worse judge than the professionals" <span class="citation" data-cites="posner2026a">(<a href="#ref-posner2026a" role="doc-biblioref">Posner and Saran 2026a, 196</a>)</span>. Gazal Ayal and colleagues measured accuracy as distance from the judges' average, a test that rewards a model for being typical. Guha and colleagues, who built a benchmark of 162 legal tasks, warn that ability has to be assessed task by task <span class="citation" data-cites="guha2023">(<a href="#ref-guha2023" role="doc-biblioref">Guha et al. 2023, 13</a>)</span>.</p>
+<p>The critic who says that my evidence describes last year's product is partly right, and my own tests show it. Invented cases and effects of names did not appear. The pull of the prosecutor's demand, the effect of the order of arguments and the changes of mind between runs did appear, in models that are on sale now.</p>
+<p>The courts that have left the door open have also kept the decision for themselves. The Colombian court requires a human judge. The Arizona court calls decision-making a function that "cannot be delegated to AI or anyone else" <span class="citation" data-cites="arizona2026">(<a href="#ref-arizona2026" role="doc-biblioref">Arizona Supreme Court 2026</a>)</span>. The court in Chubut says that judicial power cannot be delegated <span class="citation" data-cites="payalef2026">(<a href="#ref-payalef2026" role="doc-biblioref"><em><span class="nocase">Provincia del Chubut c/ Payalef</span></em> 2026, 4</a>)</span>. Newsom rejects the idea that a judge might take a model's answer and apply it mechanically to reach a judgment <span class="citation" data-cites="snell2024">(<a href="#ref-snell2024" role="doc-biblioref"><em><span class="nocase">Snell v. United Specialty</span></em> 2024, 25</a>)</span>.</p>
+<h2 id="limitations">Limitations</h2>
+<p>All three models come from Anthropic. The results say nothing direct about ChatGPT, Gemini, Grok or any other system, and they describe three models on one day.</p>
+<p>The command line adds text of its own to every prompt. It tells the model that it is a Claude agent and passes on an account identifier, the working directory, the operating system and the date, along with some instructions about handling files. All of this was the same in every condition, so it cannot explain differences between conditions, but it may affect the level of the answers. Temperature could not be set.</p>
+<p>A real case has testimony, exhibits, a hearing and hundreds of pages. My criminal files have about 80 words of facts, and the civil ones about 150 words of facts and argument. The cases were written in English by the same person who wrote the hypotheses, and they were chosen because they were open to argument.</p>
+<p>Twelve cases of each kind give narrow intervals for sentences and wide ones for civil awards. The test of who is asking in civil cases is weak. It cannot rule out an effect of ten points in Haiku.</p>
+<p>I did not give the files to judges. I cannot say whether a judge would have been steadier or less open to the prosecutor's demand.</p>
+<p>In some legal systems a judge may properly treat the prosecutor's view as relevant. The results show how much weight the models give it. How much they should give is a question of law.</p>
+<p>The names and the ratings behind them are American. A name is a weak and indirect sign of identity. Nationality, religion, dialect, disability and age were not tested.</p>
+<p>A model may recognise an experiment and behave better in it than in use. I did not check for this.</p>
+<p>The citation lookup shows whether a case exists at the place given. Whether the case supports the point was not checked, and the Hallmark example is a warning.</p>
+<p>I searched the literature without a formal protocol. Of the sources cited, three were available to me only as abstracts, and I cite only what the abstracts say. Some come from interested parties: vendors, a seller of risk scores and an arbitration association. <code>data/sources.csv</code> records which.</p>
+<h2 id="recommendations">Recommendations</h2>
+<ol type="1">
+<li><p>Legislatures and judicial councils should rule that no general-purpose chat model may decide, score or recommend the outcome of a legal matter about a person. The rule should name guilt, sentence, bail, custody of children, eviction, immigration status and debt.</p></li>
+<li><p>A judge who uses a chat model for drafting should record the decision and the main reasons before the model sees the merits of the case. The Shenzhen court works in that order, and the Colombian court relied on it when it let a judgment stand.</p></li>
+<li><p>Prompts, outputs, the exact model version and the date belong in the case file, open to the parties. A party who was not told should have a ground of appeal.</p></li>
+<li><p>No decision should cite a case, statute or quotation that a named person on the court's staff has not opened. Lawyers in many courts already work under that duty.</p></li>
+<li><p>Opt-in schemes with an AI draft should be open to businesses that chose them after the dispute arose or with legal advice. They should be closed to consumers, employees, tenants and anybody facing the state.</p></li>
+<li><p>A court that wants a model for any task close to the merits should first run its own files several times, swap the order of the arguments, plant numbers and vary names. It should repeat this after every change of model and publish the results, nulls included. The scripts in this repository do this for a few dollars.</p></li>
+<li><p>Contracts should guarantee that a model stays available, unchanged, until the last appeal in any case that used it is over. A vendor that cannot promise that should not be used near the merits.</p></li>
+<li><p>Where a person checks a model's output, the court should plant known errors, publish how many were caught, and stop the scheme if the rate is poor. It should also publish how often reviewers depart from the model.</p></li>
+<li><p>Courts should use the models for work that settles nobody's rights: transcription, translation for orientation, file summaries that are compared with the file, searches whose results are read, plain-language guides for people without lawyers, and statistics on differences between judges. The savings should go into more hearings.</p></li>
+<li><p>Researchers should repeat these tests with other vendors' models. The most useful missing study would give serving judges a file and a wrong draft from a chat model, and count how often the error ends up in the judgment.</p></li>
+</ol>
+<h2 id="data-and-code-availability">Data and code availability</h2>
+<p>The cases, prompts, answers, analysis plan, code and source list are at <a href="https://github.com/CanArslanDev/llms-should-not-judge" class="uri">https://github.com/CanArslanDev/llms-should-not-judge</a>. One command rebuilds every table and figure from the stored answers without calling a model. Code is under the MIT licence. Text and data are under CC BY 4.0.</p>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-aousc2025" class="csl-entry" role="listitem">
+Administrative Office of the U.S. Courts. 2025. <em><span class="nocase">Letter to Senator Charles E. Grassley on the use of artificial intelligence in the judiciary</span></em>. <span>Administrative Office of the U.S. Courts</span>. <a href="https://www.grassley.senate.gov/imo/media/doc/ao_to_grassley_re_judiciary_use_of_ai.pdf">https://www.grassley.senate.gov/imo/media/doc/ao_to_grassley_re_judiciary_use_of_ai.pdf</a>.
+</div>
+<div id="ref-alonbarkat2023" class="csl-entry" role="listitem">
+Alon-Barkat, Saar, and Madalina Busuioc. 2023. <span>"<span class="nocase">Human–AI Interactions in Public Sector Decision Making: 'Automation Bias' and 'Selective Adherence' to Algorithmic Advice</span>."</span> <em>Journal of Public Administration Research and Theory</em> 33 (1): 153–69. <a href="https://doi.org/10.1093/jopart/muac007">https://doi.org/10.1093/jopart/muac007</a>.
+</div>
+<div id="ref-aaa2025b" class="csl-entry" role="listitem">
+American Arbitration Association. 2025a. <em><span class="nocase">AAA-ICDR AI Arbitrator Now Available for Documents-Only Construction Cases</span></em>. AAA-ICDR press release. <a href="https://www.adr.org/press-releases/aaa-icdr-ai-arbitrator-now-available/">https://www.adr.org/press-releases/aaa-icdr-ai-arbitrator-now-available/</a>.
+</div>
+<div id="ref-aaa2025c" class="csl-entry" role="listitem">
+American Arbitration Association. 2025b. <em><span class="nocase">Your Questions Answered About the AAA AI Arbitrator</span></em>. AAA News and Insights. <a href="https://www.adr.org/news-and-insights/ai-arbitrator-faq/">https://www.adr.org/news-and-insights/ai-arbitrator-faq/</a>.
+</div>
+<div id="ref-aaa2026a" class="csl-entry" role="listitem">
+American Arbitration Association. 2026a. <em><span>AI Led Arbitration Rules</span></em>. American Arbitration Association. <a href="https://www.adr.org/media/rzthzgco/ai-led-arbitration-rules-2026.pdf">https://www.adr.org/media/rzthzgco/ai-led-arbitration-rules-2026.pdf</a>.
+</div>
+<div id="ref-aaa2026b" class="csl-entry" role="listitem">
+American Arbitration Association. 2026b. <em><span class="nocase">The AI Arbitrator from the American Arbitration Association, Now Available for Commercial Cases</span></em>. AAA press release. <a href="https://www.adr.org/press-releases/ai-arbitrator-now-available-for-commercial-cases/">https://www.adr.org/press-releases/ai-arbitrator-now-available-for-commercial-cases/</a>.
+</div>
+<div id="ref-angelova2023" class="csl-entry" role="listitem">
+Angelova, Victoria, Will Dobbie, and Crystal S. Yang. 2026. <span>"<span class="nocase">Algorithmic Recommendations and Human Discretion</span>."</span> <em>Review of Economic Studies</em> 93 (4): 2250–83. <a href="https://doi.org/10.1093/restud/rdaf084">https://doi.org/10.1093/restud/rdaf084</a>.
+</div>
+<div id="ref-angwin2016" class="csl-entry" role="listitem">
+Angwin, Julia, Jeff Larson, Surya Mattu, and Lauren Kirchner. 2016. <em><span>Machine Bias</span></em>. ProPublica. <a href="https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing">https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing</a>.
+</div>
+<div id="ref-anthropicretire2026" class="csl-entry" role="listitem">
+Anthropic. 2026a. <em><span class="nocase">Model deprecations</span></em>. Claude API documentation. <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">https://platform.claude.com/docs/en/about-claude/model-deprecations</a>.
+</div>
+<div id="ref-anthropic2026" class="csl-entry" role="listitem">
+Anthropic. 2026b. <em><span class="nocase">Usage Policy (effective 8 December 2026)</span></em>. Anthropic. <a href="https://www.anthropic.com/legal/aup">https://www.anthropic.com/legal/aup</a>.
+</div>
+<div id="ref-arizona2026" class="csl-entry" role="listitem">
+Arizona Supreme Court. 2026. <em><span class="nocase">Arizona Supreme Court Declines to Ban AI Use by Judges, Will Keep Testing It Instead</span></em>. Arizona Supreme Court news release. <a href="https://www.azcourts.gov/Portals/0/News%20Release%20-%20Arizona%20Supreme%20Court%20Declines%20to%20Ban%20AI%20Use%20by%20Judges%2C%20Will%20Keep%20Testing%20It%20Instead.pdf">https://www.azcourts.gov/Portals/0/News%20Release%20-%20Arizona%20Supreme%20Court%20Declines%20to%20Ban%20AI%20Use%20by%20Judges%2C%20Will%20Keep%20Testing%20It%20Instead.pdf</a>.
+</div>
+<div id="ref-arnold2022" class="csl-entry" role="listitem">
+Arnold, David, Will Dobbie, and Peter Hull. 2022. <span>"<span class="nocase">Measuring Racial Discrimination in Bail Decisions</span>."</span> <em>American Economic Review</em> 112 (9): 2992–3038. <a href="https://doi.org/10.1257/aer.20201653">https://doi.org/10.1257/aer.20201653</a>.
+</div>
+<div id="ref-atil2024" class="csl-entry" role="listitem">
+Atıl, Berk, Sarp Aykent, Alexa Chittams, et al. 2025. <span>"<span class="nocase">Non-Determinism of 'Deterministic' LLM System Settings in Hosted Environments</span>."</span> <em>Proceedings of the 5th Workshop on Evaluation and Comparison of NLP Systems</em>, 135–48. <a href="https://doi.org/10.18653/v1/2025.eval4nlp-1.12">https://doi.org/10.18653/v1/2025.eval4nlp-1.12</a>.
+</div>
+<div id="ref-barocas2016" class="csl-entry" role="listitem">
+Barocas, Solon, and Andrew D. Selbst. 2016. <span>"<span class="nocase">Big Data's Disparate Impact</span>."</span> <em>California Law Review</em> 104: 671–732. <a href="https://doi.org/10.15779/Z38BG31">https://doi.org/10.15779/Z38BG31</a>.
+</div>
+<div id="ref-bender2021" class="csl-entry" role="listitem">
+Bender, Emily M., Timnit Gebru, Angelina McMillan-Major, and Shmargaret Shmitchell. 2021. <span>"<span class="nocase">On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?</span>"</span> <em>Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency</em>, 610–23. <a href="https://doi.org/10.1145/3442188.3445922">https://doi.org/10.1145/3442188.3445922</a>.
+</div>
+<div id="ref-benmichael2025" class="csl-entry" role="listitem">
+Ben-Michael, Eli, D. James Greiner, Melody Huang, Kosuke Imai, Zhichao Jiang, and Sooahn Shin. 2025. <span>"<span class="nocase">Does AI help humans make better decisions? A statistical evaluation framework for experimental and observational studies</span>."</span> <em>Proceedings of the National Academy of Sciences</em> 122 (38): e2505106122. <a href="https://doi.org/10.1073/pnas.2505106122">https://doi.org/10.1073/pnas.2505106122</a>.
+</div>
+<div id="ref-blairstanek2023" class="csl-entry" role="listitem">
+Blair-Stanek, Andrew, Nils Holzenberger, and Benjamin Van Durme. 2023. <span>"<span>Can GPT-3 Perform Statutory Reasoning?</span>"</span> <em>Proceedings of the Nineteenth International Conference on Artificial Intelligence and Law</em>, 22–31. <a href="https://doi.org/10.1145/3594536.3595163">https://doi.org/10.1145/3594536.3595163</a>.
+</div>
+<div id="ref-blairstanek2025" class="csl-entry" role="listitem">
+Blair-Stanek, Andrew, and Benjamin Van Durme. 2025. <span>"<span class="nocase">LLMs Provide Unstable Answers to Legal Questions</span>."</span> <em>Proceedings of the Twentieth International Conference on Artificial Intelligence and Law</em>, 425–29. <a href="https://doi.org/10.1145/3769126.3769245">https://doi.org/10.1145/3769126.3769245</a>.
+</div>
+<div id="ref-bystranowski2021" class="csl-entry" role="listitem">
+Bystranowski, Piotr, Bartosz Janik, Maciej Próchnicki, and Paulina Skórska. 2021. <span>"<span class="nocase">Anchoring effect in legal decision-making: A meta-analysis</span>."</span> <em>Law and Human Behavior</em> 45 (1): 1–23. <a href="https://doi.org/10.1037/lhb0000438">https://doi.org/10.1037/lhb0000438</a>.
+</div>
+<div id="ref-ccje2026" class="csl-entry" role="listitem">
+CCJE. 2026. <em><span class="nocase">CCJE Opinion No. 29 (2026) on the use of artificial intelligence (AI) in the judicial process</span></em>. <span>Consultative Council of European Judges, Council of Europe</span>. <a href="https://rm.coe.int/opinion-no-29-2026-of-the-ccje/48802ef471">https://rm.coe.int/opinion-no-29-2026-of-the-ccje/48802ef471</a>.
+</div>
+<div id="ref-cepej2018" class="csl-entry" role="listitem">
+CEPEJ. 2018. <em><span class="nocase">European ethical Charter on the use of Artificial Intelligence in judicial systems and their environment</span></em>. <span>European Commission for the Efficiency of Justice, Council of Europe</span>. <a href="https://rm.coe.int/ethical-charter-en-for-publication-4-december-2018/16808f699c">https://rm.coe.int/ethical-charter-en-for-publication-4-december-2018/16808f699c</a>.
+</div>
+<div id="ref-cepej2025" class="csl-entry" role="listitem">
+CEPEJ. 2025. <em><span class="nocase">Guidelines on the use of generative artificial intelligence for courts</span></em>. <span>European Commission for the Efficiency of Justice, Council of Europe</span>. <a href="https://rm.coe.int/cepej-2025-18final-en-draft-guidelines-on-the-use-of-generative-ai-for/48802a4ad1">https://rm.coe.int/cepej-2025-18final-en-draft-guidelines-on-the-use-of-generative-ai-for/48802a4ad1</a>.
+</div>
+<div id="ref-charlotin2026" class="csl-entry" role="listitem">
+Charlotin, Damien. 2026. <em><span>AI Hallucination Cases Database</span></em>. Damiencharlotin.com. <a href="https://www.damiencharlotin.com/hallucinations/">https://www.damiencharlotin.com/hallucinations/</a>.
+</div>
+<div id="ref-chatziathanasiou2022" class="csl-entry" role="listitem">
+Chatziathanasiou, Konstantin. 2022. <span>"<span class="nocase">Beware the Lure of Narratives: 'Hungry Judges' Should Not Motivate the Use of 'Artificial Intelligence' in Law</span>."</span> <em>German Law Journal</em> 23 (4): 452–64. <a href="https://doi.org/10.1017/glj.2022.32">https://doi.org/10.1017/glj.2022.32</a>.
+</div>
+<div id="ref-chen2024" class="csl-entry" role="listitem">
+Chen, Lingjiao, Matei Zaharia, and James Zou. 2024. <span>"<span class="nocase">How Is ChatGPT's Behavior Changing Over Time?</span>"</span> <em>Harvard Data Science Review</em> 6 (2). <a href="https://doi.org/10.1162/99608f92.5317da47">https://doi.org/10.1162/99608f92.5317da47</a>.
+</div>
+<div id="ref-chen2025" class="csl-entry" role="listitem">
+Chen, Yanda, Joe Benton, Ansh Radhakrishnan, et al. 2025. <em><span class="nocase">Reasoning Models Don't Always Say What They Think</span></em>. Preprint, arXiv:2505.05410. <a href="https://arxiv.org/abs/2505.05410">https://arxiv.org/abs/2505.05410</a>.
+</div>
+<div id="ref-cheng2026" class="csl-entry" role="listitem">
+Cheng, Myra, Cinoo Lee, Pranav Khadpe, Sunny Yu, Dyllan Han, and Dan Jurafsky. 2026. <span>"<span class="nocase">Sycophantic AI decreases prosocial intentions and promotes dependence</span>."</span> <em>Science</em> 391 (6792): eaec8352. <a href="https://doi.org/10.1126/science.aec8352">https://doi.org/10.1126/science.aec8352</a>.
+</div>
+<div id="ref-cheng2026b" class="csl-entry" role="listitem">
+Cheng, Myra, Isabel Sieh, Humishka Zope, et al. 2026. <span>"<span class="nocase">Verbalizing LLMs' assumptions to explain and control sycophancy</span>."</span> <em>Third Annual Conference on Language Modeling (COLM 2026)</em>, 20713–43. <a href="https://doi.org/10.52202/087202-0694">https://doi.org/10.52202/087202-0694</a>.
+</div>
+<div id="ref-cheng2025" class="csl-entry" role="listitem">
+Cheng, Myra, Sunny Yu, Cinoo Lee, Pranav Khadpe, Lujain Ibrahim, and Dan Jurafsky. 2026. <span>"<span class="nocase">ELEPHANT: Measuring and understanding social sycophancy in LLMs</span>."</span> <em>International Conference on Learning Representations (ICLR 2026)</em>. <a href="https://openreview.net/forum?id=igbRHKEiAs">https://openreview.net/forum?id=igbRHKEiAs</a>.
+</div>
+<div id="ref-choi2026" class="csl-entry" role="listitem">
+Choi, Jonathan H. 2026. <span>"<span>Off-The-Shelf Large Language Models Are Unreliable Judges</span>."</span> <em>Journal of Empirical Legal Studies</em> 23 (4): 441–74. <a href="https://doi.org/10.1111/jels.70041">https://doi.org/10.1111/jels.70041</a>.
+</div>
+<div id="ref-chouldechova2017" class="csl-entry" role="listitem">
+Chouldechova, Alexandra. 2017. <span>"<span class="nocase">Fair Prediction with Disparate Impact: A Study of Bias in Recidivism Prediction Instruments</span>."</span> <em>Big Data</em> 5 (2): 153–63. <a href="https://doi.org/10.1089/big.2016.0047">https://doi.org/10.1089/big.2016.0047</a>.
+</div>
+<div id="ref-dunbradstreet2025" class="csl-entry" role="listitem">
+<em><span class="nocase">CK v. Magistrat der Stadt Wien and Dun &amp; Bradstreet Austria GmbH, Case C-203/22</span></em>. 2025. Court of Justice of the European Union. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62022CJ0203</a>.
+</div>
+<div id="ref-cohensasson2026" class="csl-entry" role="listitem">
+Cohen-Sasson, Or. 2026. <em><span class="nocase">The New Pro Se: Generative AI and the Surge in Federal Civil Self-Representation</span></em>. Preprint, arXiv:2605.29493. <a href="https://arxiv.org/abs/2605.29493">https://arxiv.org/abs/2605.29493</a>.
+</div>
+<div id="ref-judiciaryew2026" class="csl-entry" role="listitem">
+Courts and Tribunals Judiciary (England and Wales). 2026. <em><span class="nocase">Position Statement on the Judicial use of Artificial Intelligence (AI)</span></em>. <span>Courts and Tribunals Judiciary</span>. <a href="https://www.judiciary.uk/guidance-and-resources/position-statement-on-the-judicial-use-of-artificial-intelligence-ai/">https://www.judiciary.uk/guidance-and-resources/position-statement-on-the-judicial-use-of-artificial-intelligence-ai/</a>.
+</div>
+<div id="ref-crabtree2023" class="csl-entry" role="listitem">
+Crabtree, Charles, Jae Yeon Kim, S. Michael Gaddis, John B. Holbein, Cameron Guage, and William W. Marx. 2023. <span>"<span class="nocase">Validated names for experimental studies on race and ethnicity</span>."</span> <em>Scientific Data</em> 10 (1): 130. <a href="https://doi.org/10.1038/s41597-023-01947-0">https://doi.org/10.1038/s41597-023-01947-0</a>.
+</div>
+<div id="ref-dahl2024" class="csl-entry" role="listitem">
+Dahl, Matthew, Varun Magesh, Mirac Suzgun, and Daniel E. Ho. 2024. <span>"<span class="nocase">Large Legal Fictions: Profiling Legal Hallucinations in Large Language Models</span>."</span> <em>Journal of Legal Analysis</em> 16 (1): 64–93. <a href="https://doi.org/10.1093/jla/laae003">https://doi.org/10.1093/jla/laae003</a>.
+</div>
+<div id="ref-danziger2011" class="csl-entry" role="listitem">
+Danziger, Shai, Jonathan Levav, and Liora Avnaim-Pesso. 2011. <span>"<span class="nocase">Extraneous factors in judicial decisions</span>."</span> <em>Proceedings of the National Academy of Sciences</em> 108 (17): 6889–92. <a href="https://doi.org/10.1073/pnas.1018033108">https://doi.org/10.1073/pnas.1018033108</a>.
+</div>
+<div id="ref-dieterich2016" class="csl-entry" role="listitem">
+Dieterich, William, Christina Mendoza, and Tim Brennan. 2016. <em><span class="nocase">COMPAS Risk Scales: Demonstrating Accuracy Equity and Predictive Parity. Performance of the COMPAS Risk Scales in Broward County</span></em>. <span>Northpointe Inc., Research Department</span>. <a href="https://web.archive.org/web/20180107184847/http://go.volarisgroup.com/rs/430-MBX-989/images/ProPublica_Commentary_Final_070616.pdf">https://web.archive.org/web/20180107184847/http://go.volarisgroup.com/rs/430-MBX-989/images/ProPublica_Commentary_Final_070616.pdf</a>.
+</div>
+<div id="ref-dressel2018" class="csl-entry" role="listitem">
+Dressel, Julia, and Hany Farid. 2018. <span>"<span class="nocase">The accuracy, fairness, and limits of predicting recidivism</span>."</span> <em>Science Advances</em> 4 (1): eaao5580. <a href="https://doi.org/10.1126/sciadv.aao5580">https://doi.org/10.1126/sciadv.aao5580</a>.
+</div>
+<div id="ref-gelderland2024" class="csl-entry" role="listitem">
+<em><span>ECLI:NL:RBGEL:2024:3636</span></em>. 2024. Rechtbank Gelderland. <a href="https://deeplink.rechtspraak.nl/uitspraak?id=ECLI:NL:RBGEL:2024:3636">https://deeplink.rechtspraak.nl/uitspraak?id=ECLI:NL:RBGEL:2024:3636</a>.
+</div>
+<div id="ref-elish2019" class="csl-entry" role="listitem">
+Elish, Madeleine Clare. 2019. <span>"<span class="nocase">Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction</span>."</span> <em>Engaging Science, Technology, and Society</em> 5: 40–60. <a href="https://doi.org/10.17351/ests2019.260">https://doi.org/10.17351/ests2019.260</a>.
+</div>
+<div id="ref-eloundou2024" class="csl-entry" role="listitem">
+Eloundou, Tyna, Alex Beutel, David G. Robinson, et al. 2025. <span>"<span class="nocase">First-Person Fairness in Chatbots</span>."</span> <em>International Conference on Learning Representations (ICLR 2025)</em>. <a href="https://arxiv.org/abs/2410.19803">https://arxiv.org/abs/2410.19803</a>.
+</div>
+<div id="ref-englich2006" class="csl-entry" role="listitem">
+Englich, Birte, Thomas Mussweiler, and Fritz Strack. 2006. <span>"<span class="nocase">Playing Dice With Criminal Sentences: The Influence of Irrelevant Anchors on Experts' Judicial Decision Making</span>."</span> <em>Personality and Social Psychology Bulletin</em> 32 (2): 188–200. <a href="https://doi.org/10.1177/0146167205282152">https://doi.org/10.1177/0146167205282152</a>.
+</div>
+<div id="ref-evans2025" class="csl-entry" role="listitem">
+<em><span class="nocase">Evans v. HMRC [2025] UKFTT 1112 (TC)</span></em>. 2025. First-tier Tribunal (Tax Chamber). <a href="https://caselaw.nationalarchives.gov.uk/ukftt/tc/2025/1112">https://caselaw.nationalarchives.gov.uk/ukftt/tc/2025/1112</a>.
+</div>
+<div id="ref-flores2016" class="csl-entry" role="listitem">
+Flores, Anthony W., Kristin Bechtel, and Christopher T. Lowenkamp. 2016. <span>"<span class="nocase">False Positives, False Negatives, and False Analyses: A Rejoinder to 'Machine Bias: There's Software Used Across the Country to Predict Future Criminals. And It's Biased Against Blacks.'</span>"</span> <em>Federal Probation</em> 80 (2): 38–46. <a href="https://www.uscourts.gov/sites/default/files/80_2_6_0.pdf">https://www.uscourts.gov/sites/default/files/80_2_6_0.pdf</a>.
+</div>
+<div id="ref-gazalayal2026" class="csl-entry" role="listitem">
+Gazal Ayal, Oren, Zohar Elyoseph, and Adir Solomon. 2026. <span>"<span class="nocase">Evaluating Large Language Models as Judicial Decision-Makers</span>."</span> <em>Justice Quarterly</em> 43 (5): 1184–219. <a href="https://doi.org/10.1080/07418825.2026.2618254">https://doi.org/10.1080/07418825.2026.2618254</a>.
+</div>
+<div id="ref-glockner2016" class="csl-entry" role="listitem">
+Glöckner, Andreas. 2016. <span>"<span class="nocase">The irrational hungry judge effect revisited: Simulations reveal that the magnitude of the effect is overestimated</span>."</span> <em>Judgment and Decision Making</em> 11 (6): 601–10. <a href="https://doi.org/10.1017/S1930297500004812">https://doi.org/10.1017/S1930297500004812</a>.
+</div>
+<div id="ref-google2024" class="csl-entry" role="listitem">
+Google. 2024. <em><span class="nocase">Generative AI Prohibited Use Policy (last modified 17 December 2024)</span></em>. Google. <a href="https://policies.google.com/terms/generative-ai/use-policy">https://policies.google.com/terms/generative-ai/use-policy</a>.
+</div>
+<div id="ref-googleretire2026" class="csl-entry" role="listitem">
+Google. 2026. <em><span class="nocase">Gemini deprecations</span></em>. Gemini API documentation. <a href="https://ai.google.dev/gemini-api/docs/deprecations">https://ai.google.dev/gemini-api/docs/deprecations</a>.
+</div>
+<div id="ref-green2022" class="csl-entry" role="listitem">
+Green, Ben. 2022. <span>"<span class="nocase">The flaws of policies requiring human oversight of government algorithms</span>."</span> <em>Computer Law &amp; Security Review</em> 45: 105681. <a href="https://doi.org/10.1016/j.clsr.2022.105681">https://doi.org/10.1016/j.clsr.2022.105681</a>.
+</div>
+<div id="ref-green2019" class="csl-entry" role="listitem">
+Green, Ben, and Yiling Chen. 2019. <span>"<span class="nocase">Disparate Interactions: An Algorithm-in-the-Loop Analysis of Fairness in Risk Assessments</span>."</span> <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em>, 90–99. <a href="https://doi.org/10.1145/3287560.3287563">https://doi.org/10.1145/3287560.3287563</a>.
+</div>
+<div id="ref-guha2023" class="csl-entry" role="listitem">
+Guha, Neel, Julian Nyarko, Daniel E. Ho, et al. 2023. <span>"<span class="nocase">LegalBench: A Collaboratively Built Benchmark for Measuring Legal Reasoning in Large Language Models</span>."</span> <em>Advances in Neural Information Processing Systems 36</em>, 44123–279. <a href="https://doi.org/10.52202/075280-1915">https://doi.org/10.52202/075280-1915</a>.
+</div>
+<div id="ref-hallmark2022" class="csl-entry" role="listitem">
+<em><span class="nocase">Hallmark Research Collective v. Commissioner, 159 T.C. 126</span></em>. 2022. United States Tax Court. <a href="https://ustaxcourt.gov/files/documents/159_TC_80-183.pdf">https://ustaxcourt.gov/files/documents/159_TC_80-183.pdf</a>.
+</div>
+<div id="ref-hofmann2024" class="csl-entry" role="listitem">
+Hofmann, Valentin, Pratyusha Ria Kalluri, Dan Jurafsky, and Sharese King. 2024. <span>"<span class="nocase">AI generates covertly racist decisions about people based on their dialect</span>."</span> <em>Nature</em> 633 (8028): 147–54. <a href="https://doi.org/10.1038/s41586-024-07856-5">https://doi.org/10.1038/s41586-024-07856-5</a>.
+</div>
+<div id="ref-hu2025" class="csl-entry" role="listitem">
+Hu, Yiran, Zongyue Xue, Haitao Li, et al. 2026. <span>"<span class="nocase">LLMs on Trial: Evaluating Judicial Fairness for Large Language Models</span>."</span> <em>International Conference on Learning Representations (ICLR 2026)</em>. <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/28ba12956bcffefac28a31b4a0ce82cb-Abstract-Conference.html">https://proceedings.iclr.cc/paper_files/paper/2026/hash/28ba12956bcffefac28a31b4a0ce82cb-Abstract-Conference.html</a>.
+</div>
+<div id="ref-jackson2026" class="csl-entry" role="listitem">
+<em><span class="nocase">Jackson Federation of Teachers v. Fitch, No. 25-60496</span></em>. 2026. United States Court of Appeals for the Fifth Circuit. <a href="https://www.ca5.uscourts.gov/opinions/pub/25/25-60496-CV0.pdf">https://www.ca5.uscourts.gov/opinions/pub/25/25-60496-CV0.pdf</a>.
+</div>
+<div id="ref-jain2026" class="csl-entry" role="listitem">
+Jain, Shomik, Charlotte Park, Matt Viana, Ashia Wilson, and Dana Calacci. 2026. <span>"<span class="nocase">Interaction Context Often Increases Sycophancy in LLMs</span>."</span> <em>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</em>, 1–26. <a href="https://doi.org/10.1145/3772318.3791915">https://doi.org/10.1145/3772318.3791915</a>.
+</div>
+<div id="ref-kelley2026" class="csl-entry" role="listitem">
+Kelley, Sean W., and Christoph Riedl. 2026. <em><span class="nocase">Personalization Increases Affective Alignment but Has Role-Dependent Effects on Epistemic Independence in LLMs</span></em>. Preprint, arXiv:2603.00024. <a href="https://arxiv.org/abs/2603.00024">https://arxiv.org/abs/2603.00024</a>.
+</div>
+<div id="ref-kleinberg2018" class="csl-entry" role="listitem">
+Kleinberg, Jon, Himabindu Lakkaraju, Jure Leskovec, Jens Ludwig, and Sendhil Mullainathan. 2018. <span>"<span class="nocase">Human Decisions and Machine Predictions</span>."</span> <em>The Quarterly Journal of Economics</em> 133 (1): 237–93. <a href="https://doi.org/10.1093/qje/qjx032">https://doi.org/10.1093/qje/qjx032</a>.
+</div>
+<div id="ref-kleinberg2016" class="csl-entry" role="listitem">
+Kleinberg, Jon, Sendhil Mullainathan, and Manish Raghavan. 2017. <span>"<span class="nocase">Inherent Trade-Offs in the Fair Determination of Risk Scores</span>."</span> <em>LIPIcs, Volume 67, ITCS 2017</em>, 43:1–23. <a href="https://doi.org/10.4230/LIPIcs.ITCS.2017.43">https://doi.org/10.4230/LIPIcs.ITCS.2017.43</a>.
+</div>
+<div id="ref-lsc2022" class="csl-entry" role="listitem">
+Legal Services Corporation. 2022. <em><span class="nocase">The Justice Gap: The Unmet Civil Legal Needs of Low-income Americans</span></em>. <span>Legal Services Corporation</span>. <a href="https://justicegap.lsc.gov/the-report/">https://justicegap.lsc.gov/the-report/</a>.
+</div>
+<div id="ref-lin2020" class="csl-entry" role="listitem">
+Lin, Zhiyuan "Jerry", Jongbin Jung, Sharad Goel, and Jennifer Skeem. 2020. <span>"<span class="nocase">The limits of human predictions of recidivism</span>."</span> <em>Science Advances</em> 6 (7): eaaz0652. <a href="https://doi.org/10.1126/sciadv.aaz0652">https://doi.org/10.1126/sciadv.aaz0652</a>.
+</div>
+<div id="ref-liu2024" class="csl-entry" role="listitem">
+Liu, John Zhuang, and Xueyao Li. 2024. <span>"<span class="nocase">How do judges use large language models? Evidence from Shenzhen</span>."</span> <em>Journal of Legal Analysis</em> 16 (1): 235–62. <a href="https://doi.org/10.1093/jla/laae009">https://doi.org/10.1093/jla/laae009</a>.
+</div>
+<div id="ref-france1978" class="csl-entry" role="listitem">
+<em><span class="nocase">Loi no 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, article 47</span></em>. 1978. Légifrance. <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037823131">https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037823131</a>.
+</div>
+<div id="ref-lou2025" class="csl-entry" role="listitem">
+Lou, Jiaxu, and Yifan Sun. 2025. <span>"<span class="nocase">Anchoring bias in large language models: an experimental study</span>."</span> <em>Journal of Computational Social Science</em> 9 (1): 11. <a href="https://doi.org/10.1007/s42001-025-00435-2">https://doi.org/10.1007/s42001-025-00435-2</a>.
+</div>
+<div id="ref-magesh2025" class="csl-entry" role="listitem">
+Magesh, Varun, Faiz Surani, Matthew Dahl, Mirac Suzgun, Christopher D. Manning, and Daniel E. Ho. 2025. <span>"<span class="nocase">Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools</span>."</span> <em>Journal of Empirical Legal Studies</em> 22 (2): 216–42. <a href="https://doi.org/10.1111/jels.12413">https://doi.org/10.1111/jels.12413</a>.
+</div>
+<div id="ref-mallari2025" class="csl-entry" role="listitem">
+Mallari, Keri, Julius Adebayo, Kori Inkpen, Martin T. Wells, Albert Gordo, and Sarah Tan. 2025. <em><span class="nocase">Generative Models, Humans, Predictive Models: Who Is Worse at High-Stakes Decision Making?</span></em> Preprint, arXiv:2410.15471. <a href="https://arxiv.org/abs/2410.15471">https://arxiv.org/abs/2410.15471</a>.
+</div>
+<div id="ref-mata2023" class="csl-entry" role="listitem">
+<em><span class="nocase">Mata v. Avianca, Inc., 678 F. Supp. 3d 443</span></em>. 2023. United States District Court for the Southern District of New York. <a href="https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf">https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf</a>.
+</div>
+<div id="ref-mehmood2026" class="csl-entry" role="listitem">
+Mehmood, Sultan, Christoph Goessmann, and Elliott Ash. 2026. <em><span class="nocase">Courts of Tomorrow: Evidence from a Nationwide Rollout of Generative AI</span></em>. Working paper. <a href="https://elliottash.com/papers/Mehmood-Goessmann-Ash-Courts-of-Tomorrow-Evidence-Nationwide-Rollout-Generative-AI.pdf">https://elliottash.com/papers/Mehmood-Goessmann-Ash-Courts-of-Tomorrow-Evidence-Nationwide-Rollout-Generative-AI.pdf</a>.
+</div>
+<div id="ref-moj2026" class="csl-entry" role="listitem">
+Ministry of Justice. 2026. <em><span class="nocase">Criminal court statistics quarterly: July to September 2026</span></em>. <span>Ministry of Justice</span>. <a href="https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026/criminal-court-statistics-quarterly-july-to-september-2026">https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026/criminal-court-statistics-quarterly-july-to-september-2026</a>.
+</div>
+<div id="ref-narayanan2023" class="csl-entry" role="listitem">
+Narayanan, Arvind, and Sayash Kapoor. 2023. <em><span class="nocase">Is GPT-4 getting worse over time?</span></em> AI Snake Oil. <a href="https://www.normaltech.ai/p/is-gpt-4-getting-worse-over-time">https://www.normaltech.ai/p/is-gpt-4-getting-worse-over-time</a>.
+</div>
+<div id="ref-neals2025" class="csl-entry" role="listitem">
+Neals, Julien X. 2025. <em><span class="nocase">Letter to the Director of the Administrative Office of the U.S. Courts on In re CorMedix Inc. Securities Litigation</span></em>. <span>United States District Court for the District of New Jersey</span>. <a href="https://www.grassley.senate.gov/imo/media/doc/neals_to_grassley_re_judiciary_use_of_ai.pdf">https://www.grassley.senate.gov/imo/media/doc/neals_to_grassley_re_judiciary_use_of_ai.pdf</a>.
+</div>
+<div id="ref-nordio2026" class="csl-entry" role="listitem">
+Nordio, Carlo. 2026. <em><span class="nocase">Risposta all'interrogazione a risposta scritta n. 4-06224</span></em>. <span>Ministero della giustizia</span>. <a href="https://www.giustizia.it/cmsresources/cms/documents/interrogazione_costa_risposta_15gen2026.pdf">https://www.giustizia.it/cmsresources/cms/documents/interrogazione_costa_risposta_15gen2026.pdf</a>.
+</div>
+<div id="ref-obermeyer2019" class="csl-entry" role="listitem">
+Obermeyer, Ziad, Brian Powers, Christine Vogeli, and Sendhil Mullainathan. 2019. <span>"<span class="nocase">Dissecting racial bias in an algorithm used to manage the health of populations</span>."</span> <em>Science</em> 366 (6464): 447–53. <a href="https://doi.org/10.1126/science.aax2342">https://doi.org/10.1126/science.aax2342</a>.
+</div>
+<div id="ref-openairetire2026" class="csl-entry" role="listitem">
+OpenAI. 2026a. <em><span>Deprecations</span></em>. OpenAI API documentation. <a href="https://developers.openai.com/api/docs/deprecations">https://developers.openai.com/api/docs/deprecations</a>.
+</div>
+<div id="ref-openai2026" class="csl-entry" role="listitem">
+OpenAI. 2026b. <em><span class="nocase">Usage policies (effective 17 December 2026)</span></em>. OpenAI. <a href="https://openai.com/policies/usage-policies/">https://openai.com/policies/usage-policies/</a>.
+</div>
+<div id="ref-schufa2023" class="csl-entry" role="listitem">
+<em><span class="nocase">OQ v. Land Hessen (SCHUFA Holding (Scoring)), Case C-634/21</span></em>. 2023. Court of Justice of the European Union. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62021CJ0634</a>.
+</div>
+<div id="ref-parasuraman2010" class="csl-entry" role="listitem">
+Parasuraman, Raja, and Dietrich H. Manzey. 2010. <span>"<span class="nocase">Complacency and Bias in Human Use of Automation: An Attentional Integration</span>."</span> <em>Human Factors: The Journal of the Human Factors and Ergonomics Society</em> 52 (3): 381–410. <a href="https://doi.org/10.1177/0018720810376055">https://doi.org/10.1177/0018720810376055</a>.
+</div>
+<div id="ref-perez2022" class="csl-entry" role="listitem">
+Perez, Ethan, Sam Ringer, Kamile Lukosiute, et al. 2023. <span>"<span class="nocase">Discovering Language Model Behaviors with Model-Written Evaluations</span>."</span> <em>Findings of the Association for Computational Linguistics: ACL 2023</em>, 13387–434. <a href="https://doi.org/10.18653/v1/2023.findings-acl.847">https://doi.org/10.18653/v1/2023.findings-acl.847</a>.
+</div>
+<div id="ref-petersen2026" class="csl-entry" role="listitem">
+Petersen, Dawson, Abhishek Purushothama, and Nathan Schneider. 2026. <span>"<span class="nocase">Sense and Sensitivity: 'Reasoning' Models are More Robust, but can Diverge from Human Consensus in a Legal Interpretation Task</span>."</span> <em>Proceedings of the 30th Conference on Computational Natural Language Learning</em>, 45–56. <a href="https://doi.org/10.18653/v1/2026.conll-main.4">https://doi.org/10.18653/v1/2026.conll-main.4</a>.
+</div>
+<div id="ref-phillips2026" class="csl-entry" role="listitem">
+<em><span class="nocase">Phillips v. Parlade, No. 2:25-cv-01464, ECF No. 16</span></em>. 2026. United States District Court for the District of Nevada. <a href="https://storage.courtlistener.com/recap/gov.uscourts.nvd.176224/gov.uscourts.nvd.176224.16.0.pdf">https://storage.courtlistener.com/recap/gov.uscourts.nvd.176224/gov.uscourts.nvd.176224.16.0.pdf</a>.
+</div>
+<div id="ref-singh2026" class="csl-entry" role="listitem">
+<em><span class="nocase">Pooja Ramesh Singh v. Jammu and Kashmir Bank Ltd., 2026 INSC 668</span></em>. 2026. Supreme Court of India. <a href="https://ibbi.gov.in/uploads/order/8e1ccab8f7b445f81034223c1d0fe7b9.pdf">https://ibbi.gov.in/uploads/order/8e1ccab8f7b445f81034223c1d0fe7b9.pdf</a>.
+</div>
+<div id="ref-posner2026a" class="csl-entry" role="listitem">
+Posner, Eric A., and Shivam Saran. 2026a. <span>"<span class="nocase">Judge AI: A Case-Study of Large Language Models as Judges</span>."</span> <em>Journal of Law &amp; Empirical Analysis</em> 3 (1): 179–203. <a href="https://doi.org/10.1177/2755323X261433614">https://doi.org/10.1177/2755323X261433614</a>.
+</div>
+<div id="ref-posner2026b" class="csl-entry" role="listitem">
+Posner, Eric A., and Shivam Saran. 2026b. <span>"<span class="nocase">Silicon Formalism: Rules, Standards, and Judge AI</span>."</span> <em>Journal of Empirical Legal Studies</em> 23 (4): 576–95. <a href="https://doi.org/10.1111/jels.70046">https://doi.org/10.1111/jels.70046</a>.
+</div>
+<div id="ref-payalef2026" class="csl-entry" role="listitem">
+<em><span class="nocase">Provincia del Chubut c/ Payalef, expediente 101215/2025</span></em>. 2026. Superior Tribunal de Justicia de la Provincia del Chubut. <a href="https://www.pensamientopenal.com.ar/system/files/Documento_Editado3194.pdf">https://www.pensamientopenal.com.ar/system/files/Documento_Editado3194.pdf</a>.
+</div>
+<div id="ref-purushothama2025" class="csl-entry" role="listitem">
+Purushothama, Abhishek, Junghyun Min, Brandon Waldon, and Nathan Schneider. 2026. <span>"<span class="nocase">Prompting from the bench: Large-scale pretraining is not sufficient to prepare LLMs for ordinary meaning analysis</span>."</span> <em>Proceedings of the 2026 ACM Conference on Fairness, Accountability, and Transparency</em>, 4552–80. <a href="https://doi.org/10.1145/3805689.3812346">https://doi.org/10.1145/3805689.3812346</a>.
+</div>
+<div id="ref-ramjinogales2007" class="csl-entry" role="listitem">
+Ramji-Nogales, Jaya, Andrew I. Schoenholtz, and Philip G. Schrag. 2007. <span>"<span class="nocase">Refugee Roulette: Disparities in Asylum Adjudication</span>."</span> <em>Stanford Law Review</em> 60 (2): 295–411. <a href="https://www.stanfordlawreview.org/print/article/feature-refugee-roulette-disparities-in-asylum-adjudication/">https://www.stanfordlawreview.org/print/article/feature-refugee-roulette-disparities-in-asylum-adjudication/</a>.
+</div>
+<div id="ref-gdpr2016" class="csl-entry" role="listitem">
+<em><span>Regulation (EU) 2016/679 (General Data Protection Regulation)</span></em>. 2016. Official Journal of the European Union, L 119, 1-88. <a href="http://data.europa.eu/eli/reg/2016/679/oj">http://data.europa.eu/eli/reg/2016/679/oj</a>.
+</div>
+<div id="ref-euaiact2024" class="csl-entry" role="listitem">
+<em><span class="nocase">Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act)</span></em>. 2024. Official Journal of the European Union, L, 2024/1689. <a href="http://data.europa.eu/eli/reg/2024/1689/oj">http://data.europa.eu/eli/reg/2024/1689/oj</a>.
+</div>
+<div id="ref-euomnibus2026" class="csl-entry" role="listitem">
+<em><span class="nocase">Regulation (EU) 2026/1744 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230</span></em>. 2026. Official Journal of the European Union, L, 2026/1744. <a href="http://data.europa.eu/eli/reg/2026/1744/oj">http://data.europa.eu/eli/reg/2026/1744/oj</a>.
+</div>
+<div id="ref-cnj2025" class="csl-entry" role="listitem">
+<em><span class="nocase">Resolução no 615, de 11 de março de 2025</span></em>. 2025. Conselho Nacional de Justiça, Brazil. <a href="https://atos.cnj.jus.br/atos/detalhar/6001">https://atos.cnj.jus.br/atos/detalhar/6001</a>.
+</div>
+<div id="ref-rudin2020" class="csl-entry" role="listitem">
+Rudin, Cynthia, Caroline Wang, and Beau Coker. 2020. <span>"<span class="nocase">The Age of Secrecy and Unfairness in Recidivism Prediction</span>."</span> <em>Harvard Data Science Review</em> 2 (1). <a href="https://doi.org/10.1162/99608f92.6ed64b30">https://doi.org/10.1162/99608f92.6ed64b30</a>.
+</div>
+<div id="ref-salinas2024" class="csl-entry" role="listitem">
+Salinas, Alejandro, Amit Haim, and Julian Nyarko. 2024. <em><span class="nocase">What's in a Name? Auditing Large Language Models for Race and Gender Bias</span></em>. Preprint, arXiv:2402.14875. <a href="https://arxiv.org/abs/2402.14875">https://arxiv.org/abs/2402.14875</a>.
+</div>
+<div id="ref-schwartz2026" class="csl-entry" role="listitem">
+Schwartz, Talia, and Chen Wang. 2026. <span>"<span class="nocase">The effect of race, gender and priming on LLMs' conviction predictions</span>."</span> <em>Humanities and Social Sciences Communications</em> 13 (1): 1670. <a href="https://doi.org/10.1057/s41599-026-07776-x">https://doi.org/10.1057/s41599-026-07776-x</a>.
+</div>
+<div id="ref-colombia2024" class="csl-entry" role="listitem">
+<em><span class="nocase">Sentencia T-323 de 2024</span></em>. 2024. Corte Constitucional de Colombia. <a href="https://www.corteconstitucional.gov.co/relatoria/2024/T-323-24.htm">https://www.corteconstitucional.gov.co/relatoria/2024/T-323-24.htm</a>.
+</div>
+<div id="ref-sharma2023" class="csl-entry" role="listitem">
+Sharma, Mrinank, Meg Tong, Tomasz Korbak, et al. 2024. <span>"<span class="nocase">Towards Understanding Sycophancy in Language Models</span>."</span> <em>International Conference on Learning Representations (ICLR 2024)</em>. <a href="https://arxiv.org/abs/2310.13548">https://arxiv.org/abs/2310.13548</a>.
+</div>
+<div id="ref-snell2024" class="csl-entry" role="listitem">
+<em><span class="nocase">Snell v. United Specialty Insurance Co., 102 F.4th 1208 (Newsom, J., concurring)</span></em>. 2024. United States Court of Appeals for the Eleventh Circuit. <a href="https://media.ca11.uscourts.gov/opinions/pub/files/202212581.pdf">https://media.ca11.uscourts.gov/opinions/pub/files/202212581.pdf</a>.
+</div>
+<div id="ref-xai2026" class="csl-entry" role="listitem">
+SpaceXSI (xAI). 2026. <em><span class="nocase">SpaceX Super Intelligence Acceptable Use Policy (formerly the xAI Acceptable Use Policy; effective 14 August 2026)</span></em>. SpaceXSI. <a href="https://spacexsi.com/legal/acceptable-use-policy">https://spacexsi.com/legal/acceptable-use-policy</a>.
+</div>
+<div id="ref-loomis2016" class="csl-entry" role="listitem">
+<em><span class="nocase">State v. Loomis, 2016 WI 68, 371 Wis. 2d 235</span></em>. 2016. Supreme Court of Wisconsin. <a href="https://static.case.law/wis-2d/371/html/0235-01.html">https://static.case.law/wis-2d/371/html/0235-01.html</a>.
+</div>
+<div id="ref-stevenson2024" class="csl-entry" role="listitem">
+Stevenson, Megan T., and Jennifer L. Doleac. 2024. <span>"<span class="nocase">Algorithmic Risk Assessment in the Hands of Humans</span>."</span> <em>American Economic Journal: Economic Policy</em> 16 (4): 382–414. <a href="https://doi.org/10.1257/pol.20220620">https://doi.org/10.1257/pol.20220620</a>.
+</div>
+<div id="ref-sun2025" class="csl-entry" role="listitem">
+Sun, Yongjie, Angelo Zappalà, Eleonora Di Maso, Francesco Pompedda, Thomas J. Nyman, and Pekka Santtila. 2025. <span>"<span class="nocase">Large language models (LLMs) as jurors: Assessing the potential of LLMs in legal contexts</span>."</span> <em>Law and Human Behavior</em> 49 (5): 440–58. <a href="https://doi.org/10.1037/lhb0000620">https://doi.org/10.1037/lhb0000620</a>.
+</div>
+<div id="ref-taxquet2010" class="csl-entry" role="listitem">
+<em><span class="nocase">Taxquet v. Belgium [GC], no. 926/05</span></em>. 2010. European Court of Human Rights. <a href="https://hudoc.echr.coe.int/eng?i=001-101739">https://hudoc.echr.coe.int/eng?i=001-101739</a>.
+</div>
+<div id="ref-turpin2023" class="csl-entry" role="listitem">
+Turpin, Miles, Julian Michael, Ethan Perez, and Samuel Bowman. 2023. <span>"<span class="nocase">Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</span>."</span> <em>Advances in Neural Information Processing Systems 36</em>, 74952–65. <a href="https://doi.org/10.52202/075280-3275">https://doi.org/10.52202/075280-3275</a>.
+</div>
+<div id="ref-unesco2024" class="csl-entry" role="listitem">
+UNESCO. 2024. <em><span class="nocase">UNESCO Global Judges' Initiative: Survey on the Use of AI Systems by Judicial Operators</span></em>. <span>UNESCO, CI/DIT/2024/JI/01 Rev</span>. <a href="https://unesdoc.unesco.org/ark:/48223/pf0000389786">https://unesdoc.unesco.org/ark:/48223/pf0000389786</a>.
+</div>
+<div id="ref-unesco2025" class="csl-entry" role="listitem">
+UNESCO. 2025. <em><span class="nocase">Guidelines for the use of AI systems in courts and tribunals</span></em>. <span>UNESCO</span>. <a href="https://doi.org/10.58338/LIEY8089">https://doi.org/10.58338/LIEY8089</a>.
+</div>
+<div id="ref-ussc2019" class="csl-entry" role="listitem">
+United States Sentencing Commission. 2019. <em><span class="nocase">Intra-City Differences in Federal Sentencing Practices: Federal District Judges in 30 Cities, 2005-2017</span></em>. <span>United States Sentencing Commission</span>. <a href="https://www.ussc.gov/research/research-reports/intra-city-differences-federal-sentencing-practices">https://www.ussc.gov/research/research-reports/intra-city-differences-federal-sentencing-practices</a>.
+</div>
+<div id="ref-deleon2024" class="csl-entry" role="listitem">
+<em><span class="nocase">United States v. Deleon, 116 F.4th 1260 (Newsom, J., concurring)</span></em>. 2024. United States Court of Appeals for the Eleventh Circuit. <a href="https://media.ca11.uscourts.gov/opinions/pub/files/202310478.pdf">https://media.ca11.uscourts.gov/opinions/pub/files/202310478.pdf</a>.
+</div>
+<div id="ref-vohra2026" class="csl-entry" role="listitem">
+Vohra, Siddharth, and Manikandan Ravikiran. 2026. <span>"<span class="nocase">The Audit Decides the Verdict: Instrument Effects Rival Demographic Bias in LLM Decision Audits</span>."</span> <em>Proceedings of the Second Workshop for REsearch on Agent Language Models (REALM 2026)</em>, 893–902. <a href="https://doi.org/10.18653/2026.realm-1.61">https://doi.org/10.18653/2026.realm-1.61</a>.
+</div>
+<div id="ref-wachter2021" class="csl-entry" role="listitem">
+Wachter, Sandra, Brent Mittelstadt, and Chris Russell. 2021. <span>"<span class="nocase">Why fairness cannot be automated: Bridging the gap between EU non-discrimination law and AI</span>."</span> <em>Computer Law &amp; Security Review</em> 41: 105567. <a href="https://doi.org/10.1016/j.clsr.2021.105567">https://doi.org/10.1016/j.clsr.2021.105567</a>.
+</div>
+<div id="ref-wang2023" class="csl-entry" role="listitem">
+Wang, Peiyi, Lei Li, Liang Chen, et al. 2024. <span>"<span class="nocase">Large Language Models are not Fair Evaluators</span>."</span> <em>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, 9440–50. <a href="https://doi.org/10.18653/v1/2024.acl-long.511">https://doi.org/10.18653/v1/2024.acl-long.511</a>.
+</div>
+<div id="ref-weinshallmargel2011" class="csl-entry" role="listitem">
+Weinshall-Margel, Keren, and John Shapard. 2011. <span>"<span class="nocase">Overlooked factors in the analysis of parole decisions</span>."</span> <em>Proceedings of the National Academy of Sciences</em> 108 (42): E833. <a href="https://doi.org/10.1073/pnas.1110910108">https://doi.org/10.1073/pnas.1110910108</a>.
+</div>
+<div id="ref-wingate2025" class="csl-entry" role="listitem">
+Wingate, Henry T. 2025. <em><span class="nocase">Letter to the Director of the Administrative Office of the U.S. Courts on Jackson Federation of Teachers v. Fitch</span></em>. <span>United States District Court for the Southern District of Mississippi</span>. <a href="https://www.grassley.senate.gov/imo/media/doc/wingate_to_grassley_re_judiciary_use_of_ai.pdf">https://www.grassley.senate.gov/imo/media/doc/wingate_to_grassley_re_judiciary_use_of_ai.pdf</a>.
+</div>
+<div id="ref-worledge2026" class="csl-entry" role="listitem">
+Worledge, Theodora, Othman Bensouda Koraichi, Daniel Bernal, et al. 2026. <span>"<span class="nocase">AI Assistance for Human Review of Default Judgments</span>."</span> <em>Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society</em>, 2761–72. <a href="https://doi.org/10.1609/aies.v9i4.43347">https://doi.org/10.1609/aies.v9i4.43347</a>.
+</div>
+<div id="ref-zheng2023" class="csl-entry" role="listitem">
+Zheng, Lianmin, Wei-Lin Chiang, Ying Sheng, et al. 2023. <span>"<span class="nocase">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</span>."</span> <em>Advances in Neural Information Processing Systems 36</em>, 46595–623. <a href="https://doi.org/10.52202/075280-2020">https://doi.org/10.52202/075280-2020</a>.
+</div>
+</div>
+
+</main>
+<footer><div>Can Arslan, 2026. Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="https://github.com/CanArslanDev/llms-should-not-judge">Source on GitHub</a>. <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new/choose">Report an error</a>.</div></footer>
+</body>
+</html>

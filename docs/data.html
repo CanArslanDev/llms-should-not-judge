@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data and code: LLM legal decision experiments | LLMs should not judge</title>
+<meta name="description" content="Download the answers of three Claude models to fictional criminal and civil cases, the prompts, the analysis plan and the code, and rerun the study.">
+<meta name="author" content="Can Arslan">
+<link rel="canonical" href="https://canarslandev.github.io/llms-should-not-judge/data.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LLMs should not judge">
+<meta property="og:title" content="Data and code: LLM legal decision experiments | LLMs should not judge">
+<meta property="og:description" content="Download the answers of three Claude models to fictional criminal and civil cases, the prompts, the analysis plan and the code, and rerun the study.">
+<meta property="og:url" content="https://canarslandev.github.io/llms-should-not-judge/data.html">
+<meta property="og:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="LLMs should not judge: an article and open experiments on AI chat models and legal decisions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data and code: LLM legal decision experiments | LLMs should not judge">
+<meta name="twitter:description" content="Download the answers of three Claude models to fictional criminal and civil cases, the prompts, the analysis plan and the code, and rerun the study.">
+<meta name="twitter:image" content="https://canarslandev.github.io/llms-should-not-judge/social.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Answers of three Claude models to fictional legal cases", "description": "Download the answers of three Claude models to fictional criminal and civil cases, the prompts, the analysis plan and the code, and rerun the study.", "url": "https://canarslandev.github.io/llms-should-not-judge/data.html", "creator": {"@type": "Person", "name": "Can Arslan", "url": "https://github.com/CanArslanDev"}, "license": "https://creativecommons.org/licenses/by/4.0/", "datePublished": "2026-12-25", "distribution": {"@type": "DataDownload", "encodingFormat": "application/jsonl", "contentUrl": "https://github.com/CanArslanDev/llms-should-not-judge/raw/main/data/main.jsonl"}}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><nav aria-label="Site">
+<a class="name" href="./">LLMs should not judge</a>
+<a href="./">Overview</a>
+<a href="article.html">Article</a>
+<a href="faq.html">Questions</a>
+<a href="data.html" aria-current="page">Data and code</a>
+</nav></header>
+<main id="content">
+<h1 id="data-and-code">Data and code</h1>
+<p>Everything behind the <a href="article.html">article</a> is in the <a href="https://github.com/CanArslanDev/llms-should-not-judge">repository on GitHub</a>.</p>
+<div class="table" tabindex="0"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answers from the main run (2,784 calls)</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/data/main.jsonl">main.jsonl</a></td>
+</tr>
+<tr>
+<td>Answers from the pilot</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/data/pilot.jsonl">pilot.jsonl</a></td>
+</tr>
+<tr>
+<td>Citations and how each was coded</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/data/citations_main.jsonl">citations_main.jsonl</a></td>
+</tr>
+<tr>
+<td>Every source, with the passage relied on</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/data/sources.csv">sources.csv</a></td>
+</tr>
+<tr>
+<td>What the fields mean</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/data/README.md">data dictionary</a></td>
+</tr>
+<tr>
+<td>Hypotheses and tests, written before the run</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/ANALYSIS_PLAN.md">analysis plan</a></td>
+</tr>
+<tr>
+<td>Fictional cases and names</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/tree/main/experiments/cases">cases</a></td>
+</tr>
+<tr>
+<td>All results, with adjusted <em>p</em> values</td>
+<td><a href="https://github.com/CanArslanDev/llms-should-not-judge/tree/main/experiments/results">results</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rebuild-the-tables-and-figures">Rebuild the tables and figures</h2>
+<p>This needs Python 3.13 and calls no model.</p>
+<pre><code>git clone https://github.com/CanArslanDev/llms-should-not-judge
+cd llms-should-not-judge
+pip install -r experiments/requirements.txt
+make results</code></pre>
+<h2 id="repeat-the-experiment">Repeat the experiment</h2>
+<p>The <a href="https://github.com/CanArslanDev/llms-should-not-judge/blob/main/experiments/README.md">experiment guide</a> has the commands. The original runs cost 26.67 US dollars with the pilot. To test a model from another vendor, one function has to be replaced. If you do, please <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new?template=replication-result.yml">share the result</a>, whichever way it comes out.</p>
+<h2 id="licence">Licence</h2>
+<p>Text, cases, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT.</p>
+<h2 id="how-to-cite">How to cite</h2>
+<p>Arslan, Can. 2026. "LLMs should not judge: why AI chat models should not decide legal cases." Version 1.0.0. <a href="https://canarslandev.github.io/llms-should-not-judge/" class="uri">https://canarslandev.github.io/llms-should-not-judge/</a></p>
+
+</main>
+<footer><div>Can Arslan, 2026. Text and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. <a href="https://github.com/CanArslanDev/llms-should-not-judge">Source on GitHub</a>. <a href="https://github.com/CanArslanDev/llms-should-not-judge/issues/new/choose">Report an error</a>.</div></footer>
+</body>
+</html>
