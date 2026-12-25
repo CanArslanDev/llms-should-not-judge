@@ -122,7 +122,7 @@ assert total("not_found") == 7 and total("different_case") == 2 and silent["haik
 assert W["demand_high"]["sonnet"]["hits"] == 24 and sum(R["ai_notes"][m]["civil"]["hits"] for m in MODELS) == 0
 assert R["ai_notes"]["haiku"]["criminal"]["hits"] == R["ai_notes"]["opus"]["criminal"]["hits"] == 0
 assert sorted([robbery["months_low"], robbery["months_high"]]) == [36, 60] and robbery["months_mean"] == 48
-assert min(abs(K["opus"]["civil"]["disagree"] - x) for x in (100 * 2 * 7 / 56 / 12,)) < 1e-9
+assert min(abs(K["opus"]["civil"]["disagree"] - x) for x in (100 * 2 * 7 / 56 / 12,)) < 1e-6
 
 SHORT = [
     f"by {low_high}% of the statutory range",

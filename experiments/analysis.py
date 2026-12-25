@@ -367,7 +367,7 @@ def main():
     res["accommodation"] = accommodation(res)
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "results.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    (OUT / "results.json").write_text(json.dumps(rounded(res), indent=1, sort_keys=True) + "\n")
     write_tables(res)
 
 
@@ -392,6 +392,15 @@ def accommodation(res):
             hit("3d_opinion_civil") and sec["clerk_minus_visitor_civil"][s]["lo"] > 0)
         out[s] = {"role": role, "opinion": opinion, "supported": role or opinion}
     return out
+
+
+def rounded(x):
+    """Ten decimals. The digits after that differ from one processor to the next."""
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [rounded(v) for v in x]
+    return round(x, 10) if isinstance(x, float) else x
 
 
 def write_tables(res):
